@@ -95,21 +95,6 @@
   notes: ""
   source_filename: PXL_20250727_002401859.MP.jpg
   source_id: PXL_20250727_002401859.MP.jpg_20250726T162401_ec6fafbb
-- species_common: Trumpeter Swan
-  species_scientific: Cygnus buccinator
-  banding_code: TRUS
-  slug: trumpeter-swan
-  filename: trumpeter-swan.webp
-  family: Anatidae
-  sibley_category: Waterfowl
-  sibley_category_order: 1
-  taxonomic_order: 388
-  ebird_code: truswa
-  date_taken: '2025-07-26T17:00:24'
-  location: Anchorage, AK
-  notes: "With cygnets"
-  source_filename: PXL_20250727_010024823.jpg
-  source_id: PXL_20250727_010024823.jpg_20250726T170024_c8c2cb73
 - species_common: Black-billed Magpie
   species_scientific: Pica hudsonia
   banding_code: BBMA
@@ -125,6 +110,21 @@
   notes: ""
   source_filename: PXL_20250727_012913160.MP.jpg
   source_id: PXL_20250727_012913160.MP.jpg_20250726T172913_db2d78af
+- species_common: Trumpeter Swan
+  species_scientific: Cygnus buccinator
+  banding_code: TRUS
+  slug: trumpeter-swan
+  filename: trumpeter-swan.webp
+  family: Anatidae
+  sibley_category: Waterfowl
+  sibley_category_order: 1
+  taxonomic_order: 388
+  ebird_code: truswa
+  date_taken: '2025-10-17T14:54:20'
+  location: Manistee County, MI
+  notes: ""
+  source_filename: PXL_20251017_185420881.jpg
+  source_id: PXL_20251017_185420881.jpg_20251017T145420_86db4ef8
 - species_common: Cooper's Hawk
   species_scientific: Astur cooperii
   banding_code: COHA
