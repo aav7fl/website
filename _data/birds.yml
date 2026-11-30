@@ -2840,3 +2840,18 @@
   notes: ""
   source_filename: 20261127_224222-COLLAGE.jpg
   source_id: 20261127_224222-COLLAGE.jpg_20261127T224222_4d611785
+- species_common: Red-throated Loon
+  species_scientific: Gavia stellata
+  banding_code: RTLO
+  slug: red-throated-loon
+  filename: red-throated-loon.webp
+  family: Gaviidae
+  sibley_category: Loons and Grebes
+  sibley_category_order: 3
+  taxonomic_order: 6981
+  ebird_code: retloo
+  date_taken: '2026-11-29T15:23:50'
+  location: Kent County, MI
+  notes: "Nonbreeding"
+  source_filename: red-throated-loon-collage.png
+  source_id: red-throated-loon-collage.png_20261129T152350_06748c55
