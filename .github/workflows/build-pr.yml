@@ -25,7 +25,9 @@ jobs:
         run: node scripts/pre-render-mermaid.js --check
       - name: Build
         run: bundle exec rake build
-      - name: HTML Proofer
+      - name: HTML Proofer (internal links)
+        # External links are checked on a weekly schedule in external-links.yml
+        # so third-party downtime or WAF blocks never break unrelated PRs.
         run: bundle exec rake html_proofer
       - name: Cache node modules
         uses: actions/cache@v6

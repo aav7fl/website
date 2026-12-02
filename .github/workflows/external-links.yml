@@ -1,0 +1,108 @@
+# Weekly external link check for the built site.
+#
+# External link checks are intentionally separated from build-pr.yml so that
+# third-party downtime or WAF blocks never break unrelated PRs (including
+# Dependabot dependency updates). See README.md ("Testing & Link Checking") for details.
+name: External link check
+
+on:
+  schedule:
+    # Weekly on Mondays at 13:17 UTC (8:17 AM EST / 9:17 AM EDT)
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: external-links
+  cancel-in-progress: true
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Build site
+        run: bundle exec rake build
+
+      - name: Check external links
+        id: link_check
+        continue-on-error: true
+        env:
+          HTML_PROOFER_REPORT_FILE: /tmp/html-proofer-report.md
+        run: bundle exec rake html_proofer:external
+
+      - name: Open, update, or close broken-links issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LINK_CHECK_OUTCOME: ${{ steps.link_check.outcome }}
+          REPORT_FILE: /tmp/html-proofer-report.md
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+
+          LABEL="broken-links"
+          TITLE="Broken external links detected"
+
+          existing_issue="$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')"
+
+          if [ "$LINK_CHECK_OUTCOME" = "success" ]; then
+            if [ -n "$existing_issue" ]; then
+              gh issue close "$existing_issue" \
+                --reason completed \
+                --comment "All external links are passing again in [the latest check]($RUN_URL). Closing this issue."
+            fi
+            exit 0
+          fi
+
+          # If the task failed without producing a link report, something else crashed
+          # (e.g., build/config error). Fail the job without filing a misleading issue.
+          if [ ! -s "$REPORT_FILE" ]; then
+            echo "::error::External link check failed unexpectedly without producing a report. See workflow logs."
+            exit 1
+          fi
+
+          gh label create "$LABEL" \
+            --color "d73a4a" \
+            --description "Automated external link check failures" \
+            --force
+
+          {
+            printf 'The scheduled external link check (`bundle exec rake html_proofer:external`) found failures that persisted after 3 retries.\n\n'
+            printf '**Workflow run:** %s\n' "$RUN_URL"
+            printf '**Checked (UTC):** %s\n\n' "$(date -u '+%Y-%m-%d %H:%M UTC')"
+            printf '### Failing links\n\n'
+            head -c 50000 "$REPORT_FILE"
+            if [ "$(wc -c < "$REPORT_FILE")" -gt 50000 ]; then
+              printf '\n_(Report truncated — see full workflow log for the remaining failures.)_\n'
+            fi
+            cat <<'FOOTER'
+
+          ---
+
+          ### How to handle these
+          - **Real broken link (404/410/dead domain):** Update or remove the link in the corresponding post under `_posts/`.
+          - **Site blocking crawlers with a non-403 error:** Add a host regex to `ignore_urls` in `Rakefile` (`403`, `429`, `502`, `503`, and `999` are already ignored globally).
+          - Once fixed on `main`, re-run the **External link check** workflow (or wait for the next Monday run) and this issue will close automatically.
+          FOOTER
+          } > /tmp/issue-body.md
+
+          if [ -n "$existing_issue" ]; then
+            gh issue edit "$existing_issue" --body-file /tmp/issue-body.md
+            echo "Updated existing issue #$existing_issue"
+          else
+            gh issue create \
+              --title "$TITLE" \
+              --label "$LABEL" \
+              --body-file /tmp/issue-body.md
+          fi
+
+          exit 1
