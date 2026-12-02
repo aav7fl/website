@@ -23,9 +23,25 @@ This is my personal website that I tweak and write about projects I have worked 
 
 `gh-pages` branch contains the generated website.
 
-## Test
+## Testing & Link Checking
 
-`bundle exec rake test`
+Link checks are split so that third-party downtime or bot-blocking never flakes pull requests (including automated Dependabot PRs):
+
+- **Pull requests (`.github/workflows/build-pr.yml`):** Builds the site and runs `bundle exec rake html_proofer` in **internal-only mode** (`disable_external: true`). This stays fast and deterministic while still catching broken internal links, missing images, bad anchors, AMP issues, stale Mermaid diagrams, and bird pipeline test failures.
+- **Weekly external link check (`.github/workflows/external-links.yml`):** Runs every Monday (and can be triggered manually from **Actions → External link check → Run workflow**). It runs `bundle exec rake html_proofer:external`, which:
+  - Retries failing links up to **3 times** (5s / 10s / 20s backoff), reusing a temporary per-run cache so already-passing URLs are skipped on retries.
+  - Ignores HTTP `403`, `429`, `502`, `503`, and `999` globally so WAF bot challenges and rate limits don't trigger false alarms, keeping the focus on real link rot (`404`, `410`, dead domains).
+  - Opens (or updates) a single GitHub issue labeled `broken-links` when failures persist after retries, and closes it automatically once a later run passes.
+  - Keeps `ignore_urls` in `Rakefile` limited to client-side/JS-rendered anchors and sites that fail with non-403 crawler quirks (such as `406`, `415`, or TLS errors).
+
+### Common Commands
+
+```bash
+bundle exec rake build                  # Build the site into _site/
+bundle exec rake html_proofer           # Check internal links, images, and scripts (alias: html_proofer:internal)
+bundle exec rake html_proofer:external  # Check internal + external links (with 3 retries)
+bundle exec rake birds:test             # Run bird pipeline unit tests
+```
 
 ## Develop Locally
 

@@ -1,7 +1,9 @@
 # Running locally? Try `bundle exec rake` to avoid conflicts with system ruby
 
+require 'fileutils'
 require 'html-proofer'
 require 'jekyll'
+require 'tmpdir'
 
 desc 'Pre-render Mermaid diagrams to static SVGs'
 task :mermaid do
@@ -85,59 +87,116 @@ task :serve => :mermaid do
   Jekyll::Commands::Serve.process(serveOptions)
 end
 
-desc 'Test website with html_proofer'
-task :html_proofer do
-  puts 'Running html proofer...'.yellow.bold
-  HTMLProofer.check_directory(
-    '_site/',
-    allow_hash_href: 'true',
-    check_html: 'true',
-    check_opengraph: 'true',
-    ignore_files: [%r{_site/amp/.*}], # Ignore AMP. Handled by AMP-Validator
+HTML_PROOFER_EXTERNAL_RETRIES = 3
+HTML_PROOFER_RETRY_BASE_DELAY = 5 # seconds; exponential backoff (5s, 10s, 20s)
+
+def html_proofer_options(disable_external:, cache: nil)
+  options = {
+    allow_hash_href: true,
+    disable_external: disable_external,
+    ignore_files: [%r{_site/amp/.*}], # Ignore AMP; handled by amphtml-validator
+    # Ignore bot-blocking and transient server responses so external checks focus
+    # on real link rot (404/410/DNS failures) rather than WAF blocks on CI IPs.
     ignore_status_codes: [
-      502, 
-      503
-    ], # Ignore common errors
-    ignore_urls:
-    [
-      %r{.*amp.dev/.*}, # Blocks too many requests at once like re-runs
-      %r{.*apple.com/.*}, # Apple blocking Travis CI/typhoeus
-      %r{.*cchsmi.com/*}, # They've started returning a 403 to us
-      %r{.*ebird.org/.*}, # eBird is blocks us :(
-      %r{.*loc.gov/.*}, # Seems to break every other day
-      %r{.*opensprinkler.com/.*}, # Returns a 403
-      %r{.*savaslabs.com/.*}, # SavasLabs blocking Travis CI/typhoeus
-      %r{.*uplink.nmu.edu/.*}, # They've started returning a 403 to us
-      %r{.*/#comment-.*}, # Internal Disqus comments
-      %r{^https://bluecharmbeacons.com/}, # Returns a 403
-      %r{^https://boardgamegeek.com/}, # Returns a 403
-      %r{^https://fcc.report/}, # Blocking us now
-      %r{^https://linktr.ee/}, # Returns a 406
-      %r{^https://merlin.allaboutbirds.org.*}, # Returns a 403
-      %r{^https://www.androidauthority.com.*}, # 403s
-      %r{^https://www.audiokarma.org.*}, # 403s
-      %r{^https://www.howtogeek.com.*}, # 403s
-      %r{^https://www.linkedin.com.*}, # They always return a 999
-      %r{^https://www.raspberrypi.com.*}, # 403s
-      %r{^https://www.reddit.com.*}, # Reddit is blocking us :(
-      %r{^https://www.sweetscape.com/}, # Returns response code 0???
-      %r{^https://www.thingiverse.com/}, # 403s
-      %r{^https://zeldaspeedruns.wikia.com/}, # Returns a 403
-      %r{.*x.com/.*}, # This site now hates HTML Proofer
-      %r{^https://frenck.dev.*}, # Cloudflare is blocking us :(
-      %r{^https://github.com/aav7fl/website/blob/72e003eba56facb762a0bd2ffb79876e5a9e299a/.travis.yml#L23}, # GitHub is saying the anchor is an error
-      %r{^https://github.com/home-assistant/core/blob/dd7a06b9dca8a04152f6c4ef4828c8e214260393/homeassistant/components/google_assistant/trait.py#L522-L530}, # GitHub is saying the anchor is an error
-      %r{^https://github.com/Koenkk/zigbee2mqtt/issues/23661#issuecomment-3843098714}, # GitHub is saying the anchor is an error
-      %r{^https://kyleniewiada.bandcamp.com/}, # Returns a 403
-      %r{^https://scoresaber.com/}, # 403s
-      %r{^https://sooeveningnews.newsbank.com/.*}, # NewsBank thinks we're a bot if we test too often
-      %r{^https://travis-ci.com/*}, # Blocked with 415
+      403, # Forbidden (Cloudflare / WAF bot challenges)
+      429, # Too Many Requests (rate limiting)
+      502, # Bad Gateway (transient upstream error)
+      503, # Service Unavailable (transient upstream error)
+      999, # Non-standard anti-bot status (e.g., LinkedIn)
+    ],
+    ignore_urls: [
+      # Internal client-side anchors
+      %r{.*/#comment-.*}, # Disqus comments rendered client-side
+
+      # GitHub JS-rendered line and comment anchors
+      %r{^https://github\.com/aav7fl/website/blob/72e003eba56facb762a0bd2ffb79876e5a9e299a/\.travis\.yml#L23$},
+      %r{^https://github\.com/home-assistant/core/blob/dd7a06b9dca8a04152f6c4ef4828c8e214260393/homeassistant/components/google_assistant/trait\.py#L522-L530$},
+      %r{^https://github\.com/Koenkk/zigbee2mqtt/issues/23661#issuecomment-3843098714$},
+
+      # External sites that fail with non-403 crawler/TLS quirks
+      %r{^https?://(?:[^/]+\.)?apple\.com(?:/|$)}, # Drops/blocks Typhoeus requests
+      %r{^https?://linktr\.ee(?:/|$)}, # Returns 406 to non-browser requests
+      %r{^https?://(?:www\.)?loc\.gov(?:/|$)}, # Intermittently breaks/times out
+      %r{^https?://(?:www\.)?savaslabs\.com(?:/|$)}, # Blocks CI/Typhoeus requests
+      %r{^https?://(?:www\.)?sweetscape\.com(?:/|$)}, # Returns response code 0 with Typhoeus
+      %r{^https?://travis-ci\.com(?:/|$)}, # Returns 415 to Typhoeus
+      %r{^https?://(?:www\.)?x\.com(?:/|$)}, # Blocks automated requests with non-403 errors
     ],
     swap_urls: {
-      %r{^https://www.kyleniewiada.org/} => '/' # Convert internal links that may not exist yet.
-    }
-  ).run
+      %r{^https://www\.kyleniewiada\.org/} => '/', # Check internal links locally before deploy
+    },
+  }
+  options[:cache] = cache if cache
+  options
 end
+
+def write_html_proofer_report(path, proofer, error)
+  return if path.nil? || path.empty?
+
+  lines = if proofer.respond_to?(:failed_checks) && !proofer.failed_checks.empty?
+            proofer.failed_checks.map do |failure|
+              file_path = failure.respond_to?(:path) ? failure.path : nil
+              line_num = failure.respond_to?(:line) ? failure.line : nil
+              location = [file_path, line_num].compact.reject { |part| part.to_s.empty? }.join(':')
+              desc = failure.respond_to?(:description) ? failure.description : failure.to_s
+              location.empty? ? "- #{desc}" : "- `#{location}`: #{desc}"
+            end
+          else
+            [error.message]
+          end
+
+  File.write(path, "#{lines.join("\n")}\n")
+end
+
+namespace :html_proofer do
+  desc 'Check built site internal links, images, and scripts (fast, no network; used on PRs)'
+  task :internal do
+    puts 'Running html proofer (internal only)...'.yellow.bold
+    HTMLProofer.check_directory('_site/', html_proofer_options(disable_external: true)).run
+  end
+
+  desc 'Check built site including external links with retries (used by scheduled link check)'
+  task :external do
+    puts 'Running html proofer (including external links)...'.yellow.bold
+    report_path = ENV['HTML_PROOFER_REPORT_FILE']
+    FileUtils.rm_f(report_path) if report_path && !report_path.empty?
+
+    # Reuse a temporary cache across retries so URLs that already succeeded are
+    # skipped and only failing links are re-fetched.
+    Dir.mktmpdir('html-proofer-retry') do |cache_dir|
+      options = html_proofer_options(
+        disable_external: false,
+        cache: {
+          timeframe: { external: '1d', internal: '1d' },
+          storage_dir: cache_dir,
+        },
+      )
+
+      attempts = 0
+      begin
+        attempts += 1
+        proofer = HTMLProofer.check_directory('_site/', options)
+        proofer.run
+      rescue StandardError => e
+        # Only retry HTMLProofer check failures, not configuration or runtime crashes.
+        raise unless e.message.include?('HTML-Proofer found')
+
+        if attempts > HTML_PROOFER_EXTERNAL_RETRIES
+          write_html_proofer_report(report_path, proofer, e)
+          raise
+        end
+
+        delay = HTML_PROOFER_RETRY_BASE_DELAY * (2**(attempts - 1))
+        puts "External link check failed (attempt #{attempts}/#{HTML_PROOFER_EXTERNAL_RETRIES + 1}); retrying failed links in #{delay}s...".yellow
+        sleep(delay)
+        retry
+      end
+    end
+  end
+end
+
+desc 'Test built site with html_proofer (internal only; run html_proofer:external for external links)'
+task :html_proofer => 'html_proofer:internal'
 
 task :clean do
   puts 'Cleaning up _site...'.yellow.bold
