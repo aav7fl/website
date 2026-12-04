@@ -66,6 +66,19 @@
         "groups": 39
       }
     },
+    "98b696ac2e8bc36a": {
+      "src": "/assets/img/2026/11/tracking-bird-feeder-visitors-diagram-1.svg",
+      "width": 717,
+      "height": 986,
+      "alt": "Architecture diagram showing how the feeder camera streams video to Frigate and audio to BirdNET-Go, how MQTT connects Frigate and BirdNET-Go to YA-WAMF for species identification and audio cross-referencing, and how Home Assistant displays the combined data and sends feeder reminders.",
+      "source": "_posts/2026-11-12-tracking-bird-feeder-visitors.md",
+      "structure": {
+        "labels": 18,
+        "text": "648b2335d1cf",
+        "paths": 23,
+        "groups": 62
+      }
+    },
     "e0d67f847b900f87": {
       "src": "/assets/img/2026/08/kitchen-cabinet-lighting-diagram-2.svg",
       "width": 951,
