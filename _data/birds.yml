@@ -140,21 +140,6 @@
   notes: ""
   source_filename: DSC_0933.jpg
   source_id: DSC_0933.jpg_20251025T123518_a7bf03fb
-- species_common: American Tree Sparrow
-  species_scientific: Spizelloides arborea
-  banding_code: ATSP
-  slug: american-tree-sparrow
-  filename: american-tree-sparrow.webp
-  family: Passerellidae
-  sibley_category: Towhees, Sparrows, and Juncos
-  sibley_category_order: 31
-  taxonomic_order: 33350
-  ebird_code: amtspa
-  date_taken: '2025-12-27T10:25:07'
-  location: Ottawa County, MI
-  notes: ""
-  source_filename: DSCN0044.jpg
-  source_id: DSCN0044.jpg_20251227T102507_45828ab6
 - species_common: Brown Creeper
   species_scientific: Certhia americana
   banding_code: BRCR
@@ -1865,21 +1850,6 @@
   notes: "Nonbreeding adult"
   source_filename: 000153.jpg
   source_id: 000153.jpg_20260821T123804_acdc0e9e
-- species_common: Ring-billed Gull
-  species_scientific: Larus delawarensis
-  banding_code: RBGU
-  slug: ring-billed-gull
-  filename: ring-billed-gull.webp
-  family: Laridae
-  sibley_category: Gulls, Terns, Jaegers, and Skimmers
-  sibley_category_order: 10
-  taxonomic_order: 6564
-  ebird_code: ribgul
-  date_taken: '2026-08-21T12:44:00'
-  location: Muskegon County, MI
-  notes: ""
-  source_filename: photo-collage-ring-billed-gull.png
-  source_id: photo-collage-ring-billed-gull.png_20261115T015040_bc3244ac
 - species_common: American Herring Gull
   species_scientific: Larus smithsonianus
   banding_code: AHGU
@@ -2030,21 +2000,6 @@
   notes: ""
   source_filename: DSCN6781.jpg
   source_id: DSCN6781.jpg_20260905T091311_b7456a04
-- species_common: Red-headed Woodpecker
-  species_scientific: Melanerpes erythrocephalus
-  banding_code: RHWO
-  slug: red-headed-woodpecker
-  filename: red-headed-woodpecker.webp
-  family: Picidae
-  sibley_category: Woodpeckers
-  sibley_category_order: 17
-  taxonomic_order: 11216
-  ebird_code: rehwoo
-  date_taken: '2026-09-07T08:26:00'
-  location: Ottawa County, MI
-  notes: "Immature & Adult"
-  source_filename: 20260930_104618-COLLAGE.jpg
-  source_id: 20260930_104618-COLLAGE.jpg_20260930T104618_d0ba5c0d
 - species_common: Wilson's Warbler
   species_scientific: Cardellina pusilla
   banding_code: WIWA
@@ -2855,3 +2810,93 @@
   notes: "Nonbreeding plumage"
   source_filename: red-throated-loon-collage.png
   source_id: red-throated-loon-collage.png_20261129T152350_06748c55
+- species_common: Red-headed Woodpecker
+  species_scientific: Melanerpes erythrocephalus
+  banding_code: RHWO
+  slug: red-headed-woodpecker
+  filename: red-headed-woodpecker.webp
+  family: Picidae
+  sibley_category: Woodpeckers
+  sibley_category_order: 17
+  taxonomic_order: 11216
+  ebird_code: rehwoo
+  date_taken: '2026-12-05T09:15:33'
+  location: Ottawa County, MI
+  notes: "Adult & Immature"
+  source_filename: red-headed-woodpecker-collage.png
+  source_id: red-headed-woodpecker-collage.png_20261205T091533_5919bb41
+- species_common: Ring-billed Gull
+  species_scientific: Larus delawarensis
+  banding_code: RBGU
+  slug: ring-billed-gull
+  filename: ring-billed-gull.webp
+  family: Laridae
+  sibley_category: Gulls, Terns, Jaegers, and Skimmers
+  sibley_category_order: 10
+  taxonomic_order: 6564
+  ebird_code: ribgul
+  date_taken: '2026-12-05T10:56:49'
+  location: Ottawa County, MI
+  notes: ""
+  source_filename: ring-billed-gull-collage.png
+  source_id: ring-billed-gull-collage.png_20261205T105649_fe73684d
+- species_common: Great Black-backed Gull
+  species_scientific: Larus marinus
+  banding_code: GBBG
+  slug: great-black-backed-gull
+  filename: great-black-backed-gull.webp
+  family: Laridae
+  sibley_category: Gulls, Terns, Jaegers, and Skimmers
+  sibley_category_order: 10
+  taxonomic_order: 6608
+  ebird_code: gbbgul
+  date_taken: '2026-12-05T11:10:00'
+  location: Ottawa County, MI
+  notes: ""
+  source_filename: DSCN1484.jpg
+  source_id: DSCN1484.jpg_20261205T111000_37e62283
+- species_common: Black Scoter
+  species_scientific: Melanitta americana
+  banding_code: BLSC
+  slug: black-scoter
+  filename: black-scoter.webp
+  family: Anatidae
+  sibley_category: Waterfowl
+  sibley_category_order: 1
+  taxonomic_order: 757
+  ebird_code: blksco2
+  date_taken: '2026-12-05T11:34:26'
+  location: Ottawa County, MI
+  notes: "Male & Female"
+  source_filename: black-scoter-collage.jpg
+  source_id: black-scoter-collage.jpg_20261205T113426_0db3e564
+- species_common: Eurasian Collared-Dove
+  species_scientific: Streptopelia decaocto
+  banding_code: EUCD
+  slug: eurasian-collared-dove
+  filename: eurasian-collared-dove.webp
+  family: Columbidae
+  sibley_category: Pigeons and Doves
+  sibley_category_order: 12
+  taxonomic_order: 2055
+  ebird_code: eucdov
+  date_taken: '2026-12-05T12:47:54'
+  location: Ottawa County, MI
+  notes: ""
+  source_filename: DSCN1951.jpg
+  source_id: DSCN1951.jpg_20261205T124754_04c3c24b
+- species_common: American Tree Sparrow
+  species_scientific: Spizelloides arborea
+  banding_code: ATSP
+  slug: american-tree-sparrow
+  filename: american-tree-sparrow.webp
+  family: Passerellidae
+  sibley_category: Towhees, Sparrows, and Juncos
+  sibley_category_order: 31
+  taxonomic_order: 33350
+  ebird_code: amtspa
+  date_taken: '2026-12-05T13:51:21'
+  location: Ottawa County, MI
+  notes: ""
+  source_filename: DSCN2005.jpg
+  source_id: DSCN2005.jpg_20261205T135121_86726e89
