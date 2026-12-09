@@ -46,8 +46,6 @@ But this only covers _part_ of an observation. When birding, they won't always m
 
 ## TODO
 
-- Add some kind of link with Home Assistant. Automations/camera/tracking? What does the API provide.
-- include favorite feeder posts. raccoons, downy/hairy, busy feeder record (and note this)
 - Convert images (except banner?) to webp? Keep 800 - 1200 wide
 
 ## The Eyes Have It
@@ -103,6 +101,8 @@ Instead, I brought out my networking tools and fished a new cable to install a P
 
 I mounted my camera by attaching a J Type wall bracket to an HDPE block (with silicone feet) clamped to my deck railing. It's easy to un-clamp and move, and the standoffs provide drainage between the HDPE block and the deck railing.
 
+![A birdbath sitting behind the bird feeder camera setup](/assets/img/2026/12/birdbath.jpg)*A birdbath with a powered fountain (for sound) is a great way to draw passing birds into the feeder setup.*
+
 > Shout out to [chasem12345](https://github.com/chasem12345) and their [AWESOME implementation of an idea](https://github.com/chasem12345/BackyardBirding). They use one camera to detect where a bird has landed on their post of feeders, and command a second PTZ camera to zoom in on that spot to produce a _super high quality_ image for their AI detection. I didn't go this route, but I really want other people to know about it.
 
 
@@ -150,11 +150,11 @@ The project defines itself as:
 
 > YA-WAMF (Yet Another WhosAtMyFeeder) is an open-source, AI-powered bird-identification app for Frigate NVR that classifies birds at your feeder using local TensorFlow Lite models and shows them in a real-time dashboard.
 
-_Perfect_. That sounded like everything I wanted.
+_Perfect_. That looked like everything I wanted.
 
 ![YetAnother-WhosAtMyFeeder dashboard showing the most recent species detected](/assets/img/2026/12/ya-wamf-explore.jpg)*YA-WAMF's explore tab showing the most recent species detected.*
 
-Just like the original project, this one takes the bird events detected by Frigate and tries to identify the species. But this had a few tricks over the original project. Just to name my favorites:
+Just like the original project, YA-WAMF takes the bird events detected by Frigate and tries to identify the species. But this has a few tricks over the original project. Just to name my favorites:
 
 1. Detection Models are easily swapped out to accommodate different hardware or accuracy requirements. (This overhead can be a drawback on weaker hardware)
 2. Supports using CPU, Intel iGPU/NPU (OpenVINO), and NVIDIA GPU (CUDA) on compatible detector models.
@@ -164,17 +164,17 @@ Just like the original project, this one takes the bird events detected by Friga
 6. Native alert system.
 7. Actively developed by someone who seems very passionate about this.
 
-- Docs overview: https://github.com/Jellman86/YetAnother-WhosAtMyFeeder/blob/main/docs/index.md
+[YA-WAMF Docs overview](https://github.com/Jellman86/YetAnother-WhosAtMyFeeder/blob/main/docs/index.md)
 
-It allows a user to select whichever model they feel is most appropriate for whatever hardware they want to throw at this. When I first started, I was using `RoPE ViT-B14`. It worked pretty well on my hardware, but it was frequently having trouble differentiating the differences between the Downy Woodpecker and Hairy Woodpecker on my camera setup seen below.
+It allows a user to select whichever model they feel is most appropriate for whatever hardware they want to throw at this. When I first started, I was using `RoPE ViT-B14`. It worked pretty well on my hardware, but it was frequently having trouble differentiating the differences between the **Downy Woodpecker** and **Hairy Woodpecker** on my camera setup seen below.
 
 ![Collage showing a Downy Woodpecker, Hairy Woodpecker, Hairy Woodpecker, and Red-bellied Woodpecker on the same suet cake feeder.](/assets/img/2026/12/suet-cake-collage.jpg)*(Left photo) Downy Woodpecker (smaller) facing a  Hairy Woodpecker (larger). <br>(Right photo) Hairy Woodpecker getting surprised by a Red-bellied Woodpecker.*
 
 So I opted for the `EVA-02-Large` model, which has performed much better (but it is definitely more demanding). In fact, on my busiest days, my server was falling behind with a load peaking at 700% of my system's capacity! I'd go to bed and I'd still be waiting for it to process 400 clips! My poor computer just couldn't keep up with everything else I was running (like BirdNET-Go!). 
 
-I used this as an excuse to update my old 8th Intel Nuc to a 14th gen. (I'm certain that if your camera is closer to the bird, you can get away with a lighter model). The new hardware blew my old one out of the water according to the benchmarking tool. So I continued using `EVA-02-Large`.
+I used this as an excuse to update my old 8th Intel Nuc to a 14th gen. (I'm certain that if your camera is closer to the bird, you can get away with a lighter model. But I had loftier goals). The new hardware blew my old setup out of the water according to the benchmarking tool. So I continued using `EVA-02-Large`.
 
-![Graph showing the performance improvement on bird detection models between an Intel NUC 8 (i7-8559U) and a ASUS NUC 15 Pro+ (Ultra 9)](/assets/img/2026/12/Mean-Latency-(ms)-Comparison-Grouped-by-Model.svg)*Bird model detection performance improved substantially between my Intel NUC 8 and my ASUS NUC 15 Pro+.* 
+![Graph showing the performance improvement on bird detection models between an Intel NUC 8 (i7-8559U) and a ASUS NUC 15 Pro+ (Ultra 9)](/assets/img/2026/12/Mean-Latency-(ms)-Comparison-Grouped-by-Model.svg)*Bird model detection performance improved substantially between my Intel NUC 8 and my ASUS NUC 15 Pro+. (Lower is better)* 
 
 ## Misclassifications
 
@@ -212,7 +212,7 @@ But the biggest boon was confirming my theory that there were _backyard birds_ w
 
 In this visual, I am filtering bird detections from the last 30 days for birds that are _only seen_ and not heard. To my surprise, I've had 198 visits¹ from Tufted Titmice!
 
-_¹A visit is a group of detections at the feeder with no more than 60 seconds between each detection._
+_¹A visit at my feeder is a group of detections with no more than 60 seconds between each detection._
 
 ![YetAnother-WhosAtMyFeeder dashboard showing birds that were only seen](/assets/img/2026/12/ya-wamf-seen.jpg)*YA-WAMF showing which birds were seen the most, but have no matching BirdNET-Go audio detection nearby.*
 
@@ -228,76 +228,14 @@ I've built two useful integrations into Home Assistant involving my bird feeders
 
 > Note that YA-WAMF has been introducing new features like bird feeder refill tracking and cataloging garden animals. Keep an eye on the project as it's continuing to grow.
 
-### Notification to Bring Feeder Inside
+### System Overview
 
-The first is using a custom MobileNetV2 classification model to detect when my bird feeders are still outside, and to remind me to bring them in.
-
-https://docs.frigate.video/configuration/custom_classification/state_classification/
-
-### Cross-Confirmed Audio/Video detections
-
-The second extends my BirdNET-Go sparkline card to show any birds that have been confirmed by my camera, and raise any species that have been _seen_ by my camera but _not_ heard.
-
-> This section is going to be about building an extension from the Home Assistant and BirdNET-Go cards I built last year. If you don't have those integrated or set up, this probably won't be as useful to you. [Check out that post here](/blog/2025/05/backyard-bird-tracking-with-ai/).
-
-I extend my BirdNET-Go sparkline card to show any birds that have been confirmed by my camera, and raise any species that have been _seen_ by my camera but _not_ heard.
-
-When it's nonbreeding season, some birds don't make many sounds. Examples I've tracked include:
-
-- Song sparrow
-- Carolina wren
-- Northern house wren
-- Baltimore oriole
-
-## Image
-
-
-![Home Assistant dashboard cards showing bird detections and sightings](/assets/img/2026/12/bird-detections-and-sightings.png)*Cross-confirmed detections and sightings between BirdNET-Go and Yet Another WhosAtMyFeeder (YA-WAMF)*
-
-
-![A birdbath sitting behind the bird feeder camera setup](/assets/img/2026/12/birdbath.jpg)*A birdbath with a powered fountain (for sound) is a great way to draw passing birds into the feeder setup.*
-
-![A raccoon eating from a bird feeder in the middle of the night](/assets/img/2026/12/raccoon.jpg)*A raccoon finding something interesting in my bird feeder.*
-
-
-
-
-![Collage of 20 different birds recorded by my bird feeder camera](/assets/img/2026/12/bird-feeder-collage.jpg)*Collage of bird species that my feeder camera has captured in the last few months* 
-
-TODO: UPDATE ME
-
-## Remove Metadata
-
-```bash
-exiftool -all= -overwrite_original -r .
-
-exiftool -gpslatitude .
-```
-
-## Line Numbers
-
-{% highlight bash linenos %}
-exiftool -all= -overwrite_original -r .
-
-exiftool -gpslatitude .
-{% endhighlight %}
-
-## Table
-
-{: .table-post}
-| Syntax      | Description | Test Text     |
-| :---        |    :----:   |          ---: |
-| Header      | Title       | Here's this   |
-| Paragraph   | Text        | And more      |
-
-
-## Overview
-
-Below is an overview of the components in my bird feeder setup and how data flows between them. I'll dig into the pieces in more detail further down.
+Below is an overview of all the components in my bird feeder setup and how data flows between them into Home Assistant.
 
 ```mermaid
 %%{init: {
-  "themeVariables": {"edgeLabelBackground": "#ffffff"}
+  "themeVariables": {"edgeLabelBackground": "#ffffff"},
+  "flowchart": {"wrappingWidth": 160}
 }}%%
 graph TD
     accTitle: Bird Feeder Tracking System Overview
@@ -340,308 +278,26 @@ graph TD
 
 - **Feeder Camera**: An outdoor IP security camera pointed directly at my bird feeders. It streams `RTSP` video to Frigate and audio to BirdNET-Go.
 - [Frigate](https://github.com/blakeblackshear/frigate): Runs local object detection on the camera stream to spot birds (and raccoons!) and publishes bird events over MQTT. It also runs custom state classification to track whether my bird feeder is `present` or `absent`.
-- [BirdNET-Go](https://github.com/tphakala/birdnet-go): Listens to `RTSP` audio streams from my outdoor cameras (and [remote microphone](/blog/2026/09/birdnet-go-remote-mic/)) to identify bird species by sound. I [wrote about this setup last year](/blog/2025/05/backyard-bird-tracking-with-ai/).
+- [BirdNET-Go](https://github.com/tphakala/birdnet-go): Listens to `RTSP` audio streams from my outdoor cameras (and [my remote microphone](/blog/2026/09/birdnet-go-remote-mic/)) to identify bird species by sound. I [wrote about the BirdNET-Go setup last year](/blog/2025/05/backyard-bird-tracking-with-ai/).
 - [Mosquitto (MQTT Broker)](https://github.com/eclipse-mosquitto/mosquitto): Acts as the message bus tying the services together. Frigate publishes bird events here and BirdNET-Go publishes live audio detections so YA-WAMF (and Home Assistant) can pick them up right away.
 - [YetAnother-WhosAtMyFeeder (YA-WAMF)](https://github.com/Jellman86/YetAnother-WhosAtMyFeeder): Listens for Frigate bird events over MQTT, pulls the snapshot from Frigate, runs a local AI model to identify the species, and cross-references those sightings with BirdNET-Go's audio detections. It also handles my bird sighting notifications natively.
 - [Home Assistant](https://www.home-assistant.io/): Brings everything together on a single Birds dashboard with cross-referenced BirdNET-Go and YA-WAMF cards, my live feeder camera, and an automation (using Frigate's feeder state) to remind us if we left the feeder outside at night.
 
-## Details
+### Notification to Bring Feeder Inside
 
-<!-- If an HTML tag has an attribute markdown="block", then the content of the tag is parsed as block level elements. -->
-<!-- https://kramdown.gettalong.org/syntax.html#html-blocks -->
-<details markdown="block">
+The first is using a custom MobileNetV2 classification model to detect when my bird feeders are still outside, and to remind me to bring them in.
 
-<summary>[YAML] Example Configuration</summary>
-
-```yaml
-{% raw %}
-template:
-  - trigger:
-      - platform: time_pattern
-        # Let's be honest, we don't need to check often. 
-        # But 5 minutes should be reactive enough if I need to correct an event date.
-        minutes: "/5" 
-{% endraw %}
-```
-</details>
-
-
-## Home Assistant Sensors
-
-Just like in my [previous BirdNET-Go post](/blog/2025/05/backyard-bird-tracking-with-ai/#home-assistant-sensors), I'm using [Home Assistant](https://www.home-assistant.io/) to pull in data from [YetAnother-WhosAtMyFeeder (YA-WAMF)](https://github.com/Jellman86/YetAnother-WhosAtMyFeeder) and combine it with my existing BirdNET-Go sensors.
-
-Unlike BirdNET-Go, I didn't need to build any custom `command_line` or `template` sensors in YAML this time around. YA-WAMF has its own Home Assistant integration (available through the [YetAnother-WhosAtMyFeeder repository](https://github.com/Jellman86/YetAnother-WhosAtMyFeeder)) that brings in everything my dashboard needs:
-
-- `sensor.ya_wamf_visits_today`: Total feeder visits since midnight in Home Assistant's local time zone. Its `species` attribute holds today's species list (up to the 30 busiest), with each species' `name`, `scientific_name`, `visits`, `captures`, and `last_seen` timestamp.
-- `sensor.ya_wamf_last_bird_detected`: The most recently identified species, along with its confidence `score` and camera name.
-- `sensor.ya_wamf_last_detection_time`: Timestamp of the most recent feeder sighting.
-- `sensor.ya_wamf_bird_count_24h`: Rolling 24-hour bird count.
-- `camera.ya_wamf_latest_bird_snapshot`: Cropped snapshot of the latest feeder visitor.
-
-Since the integration queries YA-WAMF directly on a 30-second polling interval, today's species list stays in sync even if I delete or reclassify a false positive in the YA-WAMF web UI.
-
-> Note: The `sensor.ya_wamf_visits_today` entity (with `last_seen` timestamps) requires YA-WAMF `v2.26.4` or newer (Home Assistant integration `v1.2.0+`). If you assign the YA-WAMF device to a Home Assistant area, newer versions of Home Assistant may prefix the entity ID with your area name (for example, `sensor.back_ya_wamf_visits_today`). If that happens, either rename its entity ID to `sensor.ya_wamf_visits_today` or update the card templates below to match.
-
-### Recorder Notes
-
-In my BirdNET-Go post, I excluded the summary sensors from Home Assistant's `recorder` so the large species list wouldn't bloat the database on every change. I also paired those sensors with `persisted_data` template sensors so my notification automations wouldn't lose track of `from_state` and `to_state` across a reboot.
-
-You don't need either workaround for YA-WAMF. The integration already marks the `species` attribute on `sensor.ya_wamf_visits_today` as unrecorded inside Home Assistant. That means Home Assistant only records the lightweight visit count in its database, while the dashboard cards still read the full live `species` attribute. And since YA-WAMF handles my bird sighting notifications directly, nothing is watching `from_state` / `to_state` on it anyway.
-
-## Home Assistant Cards
-
-![Home Assistant dashboard cards showing bird detections and sightings](/assets/img/2026/12/bird-detections-and-sightings.png)*Cross-confirmed detections and sightings between BirdNET-Go and Yet Another WhosAtMyFeeder (YA-WAMF)*
-
-Now that both YA-WAMF and BirdNET-Go are feeding data into Home Assistant, I updated my bird dashboard to cross-reference what's being _seen_ at the feeders with what's being _heard_ around the yard.
-
-On the left is an updated version of my BirdNET-Go daily sparkline card. On the right is a "Latest Sightings" section with my feeder camera, the latest YA-WAMF snapshot and cross-referenced info, and a few basic YA-WAMF entities underneath.
-
-### Card: Daily Species Summary With Sparklines (Cross-Referenced)
-
-> Requires: The [native YA-WAMF integration](#home-assistant-sensors) (`sensor.ya_wamf_visits_today`) and [Sensor for Daily Species Summary (BirdNET-Go)](/blog/2025/05/backyard-bird-tracking-with-ai/#sensor-for-daily-species-summary)
-
-This is an updated version of the [Daily Species Summary With Sparklines](/blog/2025/05/backyard-bird-tracking-with-ai/#card-daily-species-summary-with-sparklines) markdown card from my BirdNET-Go post. It still shows today's BirdNET-Go detections, eBird links, and the 14-bar sparklines from 6AM-6PM. The difference is that it now pulls in `sensor.ya_wamf_visits_today` to mix in the feeder sightings (filtering out `"Unknown Bird"` entries so unidentified captures don't skew the named species list).
-
-At the top of the card, it checks if any species visited the feeder today without being heard by BirdNET-Go. If there are any, it lists them out under `🔇 Seen at Feeder, Not Heard Today:` along with their visit count and last seen time. If every species seen at the feeder was _also_ heard on BirdNET-Go, it shows a short confirmation line instead.
-
-Inside the main BirdNET-Go table, any species that also showed up at the feeder today gets a `📸` icon next to its name. At the bottom, the footer shows the totals for both Audio Detections and Feeder Visits for the day.
-
-<details markdown="block">
-
-<summary>[Yaml] Home Assistant Card - Daily Summary with Sparklines (Cross-Referenced)</summary>
-
-{% raw %}
-```yaml
-# version 1.0
-type: markdown
-content: |-
-  {% if has_value('sensor.birdnet_daily_summary') %}
-  {% set species_data = state_attr('sensor.birdnet_daily_summary', 'species_list') %}
-  {%- set feeder_data = (state_attr('sensor.ya_wamf_visits_today', 'species') or []) | rejectattr('name', 'eq', 'Unknown Bird') | list -%}
-  {%- set seen_names = feeder_data | map(attribute='name') | map('lower') | list -%}
-  {% if species_data and species_data | count > 0 %}
-  {%- set heard_names = species_data | map(attribute='common_name') | map('lower') | list -%}
-  {%- set ns = namespace(silent=[]) -%}
-  {%- for f_bird in feeder_data -%}
-    {%- if (f_bird.name | lower) not in heard_names -%}
-      {%- set ns.silent = ns.silent + [f_bird] -%}
-    {%- endif -%}
-  {%- endfor -%}
-  {%- if ns.silent | count > 0 -%}
-  **🔇 Seen at Feeder, Not Heard Today:**
-  {% for b in ns.silent %}
-  {%- set seen_dt = as_datetime(b.last_seen, none) -%}
-  - {{ b.name }} ({{ b.visits }} {{ 'visit' if b.visits == 1 else 'visits' }}{% if seen_dt != none %}, last seen {{ seen_dt | as_local | as_timestamp | timestamp_custom('%H:%M', true) }}{% endif %})
-  {% endfor %}
-  ---
-  {% elif feeder_data | count > 0 -%}
-  ✅ **All {{ feeder_data | count }} feeder species seen today were also heard on BirdNET-Go.**
-
-  ---
-  {% endif -%}
-  Last Heard | Species | Count | Sparkline (6AM-6PM)
-  :-- | :-- | :-- | --
-  {% for bird in species_data | sort(attribute='latest_heard', reverse=true) | sort(attribute='count', reverse=true) %}
-  {#- Basic Info -#}
-  {%- set time = bird.get('latest_heard', '00:00:00') -%}
-  {%- set name = bird.get('common_name', 'Unknown') -%}
-  {%- set count = bird.get('count', 0) -%}
-  {%- set species_code = bird.get('species_code', '') -%}
-  {%- set ebird_url = "https://ebird.org/species/" ~ species_code -%}
-  {%- set badge = ' 📸' if (name | lower in seen_names) else '' -%}
-  {#--- Sparkline Calculation (Full Day Aggregated - 14 slots) ---#}
-  {%- set hourly = bird.hourly_counts -%}
-  {%- set sparkline_str = "N/A" -%} {#- Default value -#}
-  {%- if hourly is defined and hourly is iterable and hourly | count == 24 -%}
-    {#- Aggregate counts: [0-6], 6..18, [18-24] (14 slots total, safe concatenation) -#}
-    {%- set early_sum = hourly[0:6] | sum -%}
-    {%- set middle_part = hourly[6:18] -%}
-    {%- set late_sum = hourly[18:24] | sum -%}
-    {%- set aggregated_counts = [early_sum] + middle_part + [late_sum] -%}
-
-    {# Check if list has expected count before finding max #}
-    {%- if aggregated_counts | count == 14 -%}
-      {#- Find Max for Scaling -#}
-      {%- set max_val = aggregated_counts | max -%}
-
-      {#- Define Sparkline Characters (7 levels, U+2581 to U+2587) -#}
-      {%- set spark_chars = ['▁', '▂', '▃', '▄', '▅', '▆', '▇'] -%}
-      {%- set sparkline = namespace(text="") -%}
-
-      {%- for v in aggregated_counts -%}
-        {#- Map value to character index (0-6), scale factor 7, max index 6 -#}
-        {%- set char_index = ([0, (v * 7 / max_val)|int , 6] | sort)[1] if max_val > 0 else 0 -%}
-        {#- Append character -#}
-        {%- set sparkline.text = sparkline.text ~ spark_chars[char_index] -%}
-      {%- endfor -%}
-      {%- set sparkline_str = sparkline.text -%}
-    {%- else -%}
-      {%- set sparkline_str = "?" * 12 -%}
-    {%- endif -%}
-  {%- endif -%}
-  {#--- End Sparkline Calculation ---#}
-
-  {#- Output Row -#}
-  {{ today_at(time) | as_timestamp | timestamp_custom('%H:%M', true) }} | {% if species_code | length >= 1 and species_code | length <= 7 %}[{{ name }}]({{ ebird_url }}){% else %}{{ name }}{% endif %}{{ badge }} | {{ count }} | {{ sparkline_str }}
-  {% endfor %}
-
-  ---
-  {{ species_data | sum(attribute='count') | int }} Audio Detections ({{ species_data | count }} Species)
-  {%- if feeder_data | count > 0 %}
-  {{ feeder_data | sum(attribute='visits') | int }} Feeder Visits ({{ feeder_data | count }} Species 📸)
-  {%- endif %}
-  {% else %}
-  No bird species data available or list is empty.
-  {% endif %}
-  {% else %}
-  BirdNET-Go API is not available.
-  {% endif %}
-```
-{% endraw %}
-
-</details>
-
-### Card: Latest Sightings
-
-> Requires: The [native YA-WAMF integration](#home-assistant-sensors) and both [BirdNET-Go sensors](/blog/2025/05/backyard-bird-tracking-with-ai/#home-assistant-sensors) (`sensor.birdnet_daily_summary` and `sensor.birdnet_species_summary`)
-
-Next to the sparkline card, I have a "Latest Sightings" section on my dashboard that puts all of the feeder cards together in one spot. It's built as a `grid` section in Home Assistant's Sections view and includes a few pieces.
-
-First, on the left half under the **Latest Sightings** heading is a `picture-entity` card for `camera.bird_cam_1`. This gives me a quick live look at the feeders right next to the most recent sighting. You'll want to swap `camera.bird_cam_1` out for your own camera entity (or remove that card altogether if you only want the snapshot stack).
-
-Next to it on the right half is a `vertical-stack` that pairs YA-WAMF's cropped bird snapshot (`camera.ya_wamf_latest_bird_snapshot`) with a markdown card underneath. Tapping the snapshot opens the standard `more-info` dialog if I want a closer look.
-
-The markdown card grabs the species and timestamp from `sensor.ya_wamf_last_bird_detected` and `sensor.ya_wamf_last_detection_time`. It then checks that species against `sensor.ya_wamf_visits_today` and both BirdNET-Go sensors. If it finds a matching `species_code` in `sensor.birdnet_species_summary`, it turns the bird's name into an eBird link. It also shows YA-WAMF's confidence score, how long ago the bird visited, and how many times that species has visited today.
-
-Underneath that, it checks BirdNET-Go to see if the bird in the photo has been heard too. Depending on what it finds, it shows one of three things:
-
-- `🔊 Heard Today` with the detection count and last heard time
-- `🔇 Silent Visitor Today` if BirdNET-Go has heard it before, just not today (along with when it was last heard)
-- `🔇 Visual-Only Species` if BirdNET-Go has _never_ detected that species
-
-Before the first bird visits in the morning, the card switches over to show `🌙 No feeder visits yet today.` along with the previous visitor. That way it doesn't sit there looking broken or stale.
-
-Last, right below the cameras is a **Who's At My Feeder?** heading with a simple `entities` card. It shows the basic native YA-WAMF sensors (`sensor.ya_wamf_bird_count_24h`, `sensor.ya_wamf_last_bird_detected`, and `sensor.ya_wamf_last_detection_time`) for a quick look at the rolling 24-hour count and last detection time.
-
-> Note: Since this YAML is a full `type: grid` section from a Home Assistant Sections view, you can paste it into a section using `Edit section > Edit in YAML`. If you're using a Masonry view, you can pull out the individual `vertical-stack` and `entities` cards instead.
-
-<details markdown="block">
-
-<summary>[Yaml] Home Assistant Section - Latest Sightings &amp; Who's At My Feeder</summary>
-
-{% raw %}
-```yaml
-# version 1.0
-type: grid
-cards:
-  - type: heading
-    heading: Latest Sightings
-    heading_style: title
-    icon: mdi:home-sound-in
-  - show_state: false
-    show_name: false
-    camera_view: auto
-    fit_mode: cover
-    type: picture-entity
-    entity: camera.bird_cam_1
-    camera_image: camera.ya_wamf_latest_bird_snapshot
-    show_entity_picture: false
-    name:
-      type: entity
-    grid_options:
-      columns: 6
-      rows: auto
-    aspect_ratio: '14:9'
-  - type: vertical-stack
-    cards:
-      - type: picture-entity
-        entity: camera.ya_wamf_latest_bird_snapshot
-        name: Latest Feeder Visitor
-        show_state: false
-        show_name: false
-        tap_action:
-          action: more-info
-      - type: markdown
-        content: |-
-          {%- set entity_bird = 'sensor.ya_wamf_last_bird_detected' -%} {%- set entity_time = 'sensor.ya_wamf_last_detection_time' -%}
-          {%- set seen_bird = states(entity_bird) -%} {%- set seen_time = states(entity_time) -%} {%- set seen_conf = state_attr(entity_bird, 'score') -%}
-          {%- if seen_bird not in ['unknown', 'unavailable', 'None', 'none', ''] -%}
-            {%- set seen_dt = as_datetime(seen_time, none) -%}
-            {%- set seen_str = relative_time(seen_dt) ~ ' ago' if seen_dt != none else seen_time -%}
-            {%- set seen_today = seen_dt != none and (seen_dt | as_local).date() == now().date() -%}
-
-            {%- set daily_list = state_attr('sensor.birdnet_daily_summary', 'species_list') or [] -%}
-            {%- set overall_list = state_attr('sensor.birdnet_species_summary', 'species_list') or [] -%}
-            {%- set feeder_list = state_attr('sensor.ya_wamf_visits_today', 'species') or [] -%}
-
-            {%- set daily_match = daily_list | selectattr('common_name', 'match', '(?i)^' ~ seen_bird ~ '$') | list -%}
-            {%- set overall_match = overall_list | selectattr('common_name', 'match', '(?i)^' ~ seen_bird ~ '$') | list -%}
-            {%- set feeder_match = feeder_list | selectattr('name', 'match', '(?i)^' ~ seen_bird ~ '$') | list -%}
-
-            {%- set code = overall_match[0].get('species_code', '') if overall_match else '' -%}
-            {%- set title = '[' ~ seen_bird ~ '](https://ebird.org/species/' ~ code ~ ')' if (code | length >= 1 and code | length <= 7) else seen_bird -%}
-
-            {%- set conf_num = seen_conf | float(0) -%}
-            {%- set conf_pct = (conf_num * 100) | round(0) if conf_num <= 1.0 else conf_num | round(0) -%}
-
-            {%- if seen_today -%}
-              {%- set species_visits = feeder_match[0].get('visits', 1) if feeder_match else 1 -%}
-              {%- if daily_match | count > 0 -%}
-                {%- set b = daily_match[0] -%}
-                {%- set heard_t = today_at(b.latest_heard) if ':' in (b.latest_heard | string) and 'T' not in (b.latest_heard | string) else as_datetime(b.latest_heard, none) -%}
-                {%- set audio_line = '🔊 **Heard Today:** ' ~ b.count ~ ' times (last heard at ' ~ (heard_t | as_timestamp | timestamp_custom('%H:%M', true) if heard_t != none else b.latest_heard) ~ ')' -%}
-              {%- elif overall_match | count > 0 -%}
-                {%- set last_heard_dt = as_datetime(overall_match[0].last_heard, none) -%}
-                {%- set audio_line = '🔇 **Silent Visitor Today:** Not heard today on BirdNET-Go (last heard ' ~ (relative_time(last_heard_dt) if last_heard_dt != none else overall_match[0].last_heard) ~ ' ago)' -%}
-              {%- else -%}
-                {%- set audio_line = '🔇 **Visual-Only Species:** Seen at the feeder, but *never* detected by BirdNET-Go' -%}
-              {%- endif -%}
-          ### {{ title }}{% if conf_num > 0 %} ({{ conf_pct }}%){% endif %}
-          📸 **Seen at Feeder:** {{ seen_str }} ({{ species_visits }} {{ 'visit' if species_visits == 1 else 'visits' }} today)<br>{{ audio_line }}
-            {%- else -%}
-              {%- if daily_match | count > 0 -%}
-                {%- set b = daily_match[0] -%}
-                {%- set heard_t = today_at(b.latest_heard) if ':' in (b.latest_heard | string) and 'T' not in (b.latest_heard | string) else as_datetime(b.latest_heard, none) -%}
-                {%- set audio_line = '🔊 **Heard Today:** ' ~ b.count ~ ' times (last heard at ' ~ (heard_t | as_timestamp | timestamp_custom('%H:%M', true) if heard_t != none else b.latest_heard) ~ ')' -%}
-              {%- elif overall_match | count > 0 -%}
-                {%- set last_heard_dt = as_datetime(overall_match[0].last_heard, none) -%}
-                {%- set audio_line = '🔊 **Last Heard on BirdNET-Go:** ' ~ (relative_time(last_heard_dt) ~ ' ago' if last_heard_dt != none else overall_match[0].last_heard) -%}
-              {%- else -%}
-                {%- set audio_line = '🔇 **Visual-Only Species:** Never detected by BirdNET-Go' -%}
-              {%- endif -%}
-          ### {{ title }}{% if conf_num > 0 %} ({{ conf_pct }}%){% endif %}
-          🌙 **No feeder visits yet today.**<br>📸 **Previous Visitor:** {{ seen_str }}<br>{{ audio_line }}
-            {%- endif -%}
-          {%- else -%} No recent feeder detections. {%- endif -%}
-    grid_options:
-      columns: 6
-  - type: heading
-    icon: mdi:greenhouse
-    heading: Who's At My Feeder?
-    heading_style: title
-  - type: entities
-    entities:
-      - entity: sensor.ya_wamf_bird_count_24h
-      - entity: sensor.ya_wamf_last_bird_detected
-      - entity: sensor.ya_wamf_last_detection_time
-```
-{% endraw %}
-
-</details>
-
-## Notifications
+- <https://docs.frigate.video/configuration/custom_classification/state_classification/>
 
 Unlike my [BirdNET-Go post](/blog/2025/05/backyard-bird-tracking-with-ai/#notifications), I didn't end up writing any Home Assistant automations for bird detection notifications this time around. YA-WAMF already handles notifications well on its own. It has built-in species filtering, confidence thresholds, and snapshots, so I didn't see much reason to rebuild that in Home Assistant.
 
 I _do_ have one bird feeder automation in Home Assistant though. It's all about keeping raccoons away.
 
-### Notify When the Bird Feeder Is Missing or Left Out
+![A raccoon eating from a bird feeder in the middle of the night](/assets/img/2026/12/raccoon.jpg)*A raccoon finding something interesting in my bird feeder.*
 
 If we leave our bird feeder outside overnight, raccoons will find it and make a mess of things. Because of that, we bring the feeder inside at night and hang it back out in the morning. The problem is that it's _really_ easy to forget to bring it in after dark, or forget to put it back out the next morning.
 
 > I also have an automation that detects when a racocoon is present. It will turn the lights on and leave a persistant chip on my Home Assistant dashboard until I acknoledge it. That allows me to review and remove whatever the raccoons were going after. So far I haven't seen any in a few months since I started removing the bird feeders overnight.
-
-
 
 Since `camera.bird_cam_1` is already pointed right at the feeders and running through [Frigate](https://frigate.video/), I used Frigate's **Custom State Classification** feature to keep track of whether the feeder is out there.
 
@@ -653,7 +309,7 @@ From there, I wrote a single Home Assistant automation to handle both reminders.
 
 Here's what triggers a notification:
 
-- When the sun dips below `-3°` elevation at night, if we're home (`input_boolean.home_occupied` is `on`) and the feeder is still `present`, it grabs a snapshot from `camera.bird_cam_1` and sends a reminder to bring it inside.
+- When the sun dips below `-3°` elevation at night, if we're home (`input_boolean.home_occupied` is `on`) and the feeder is still `present`, it grabs a snapshot from `camera.bird_cam_1` and sends a reminder to bring it inside. (The snapshot is just extra assurance that the sensor _is_ correct at the bird feeder is actually `present`/`absent`)
 - If we weren't home when the sun went down, it checks again when `input_boolean.home_occupied` flips from `off` to `on` (as long as the sun is still below `-3°` and the feeder is `present`).
 - At `07:55` in the morning, if we're home and the feeder is _not_ `present`, it sends a snapshot reminding us to hang it back out.
 
@@ -661,7 +317,7 @@ Once we move the feeder, the automation also cleans up after itself. When `senso
 
 > The whole automation is gated behind an `input_boolean.mobile_notifications` toggle that I use as a master switch for alerts. In my personal setup, the nighttime branch also runs a QuickBars script to pop `camera.bird_cam_1` up on our TV. I've removed that part from the YAML below since it's specific to my setup.
 >
-> If you're adapting this, swap out `camera.bird_cam_1`, `sensor.bird_cam_1_backyard_bird_feeder_classification`, and `notify.family` for your own entities (and remove `input_boolean.home_occupied` or `input_boolean.mobile_notifications` if you don't use those). You'll also need `/config/www/tmp/` to exist so `camera.snapshot` has somewhere to save the image.
+> If you're adapting this, swap out `camera.bird_cam_1`, `sensor.bird_cam_1_backyard_bird_feeder_classification`, and `notify.family` for your own entities (and remove `input_boolean.home_occupied` or `input_boolean.mobile_notifications` if you don't use those). You'll also need `/config/www/tmp/` to exist so `camera.snapshot` has somewhere to save the image (unless you choose a different method to send images with your notifications).
 
 <details markdown="block">
 
@@ -882,6 +538,286 @@ mode: single
 
 </details>
 
+### Cross-Confirmed Audio/Video detections
+
+The second extends my BirdNET-Go sparkline card to show any birds that have been confirmed by my camera, and raise any species that have been _seen_ by my camera but _not_ heard.
+
+> This section is going to be about building an extension from the Home Assistant and BirdNET-Go cards I built last year. If you don't have those integrated or set up, this probably won't be as useful to you. [Check out that post here](/blog/2025/05/backyard-bird-tracking-with-ai/).
+
+I extend my BirdNET-Go sparkline card to show any birds that have been confirmed by my camera, and raise any species that have been _seen_ by my camera but _not_ heard.
+
+When it's nonbreeding season, some birds don't make many sounds. Examples I've tracked include:
+
+- Song sparrow
+- Carolina wren
+- Northern house wren
+- Baltimore oriole
+
+#### Home Assistant Sensors
+
+Just like in my [previous BirdNET-Go post](/blog/2025/05/backyard-bird-tracking-with-ai/#home-assistant-sensors), I'm using [Home Assistant](https://www.home-assistant.io/) to pull in data from [YetAnother-WhosAtMyFeeder (YA-WAMF)](https://github.com/Jellman86/YetAnother-WhosAtMyFeeder) and combine it with my existing BirdNET-Go sensors.
+
+Unlike BirdNET-Go, I didn't need to build any custom `command_line` or `template` sensors in YAML this time around. YA-WAMF has its own Home Assistant integration (available through the [YetAnother-WhosAtMyFeeder repository](https://github.com/Jellman86/YetAnother-WhosAtMyFeeder)) that brings in everything my dashboard needs:
+
+- `sensor.ya_wamf_visits_today`: Total feeder visits since midnight in Home Assistant's local time zone. Its `species` attribute holds today's species list (up to the 30 busiest), with each species' `name`, `scientific_name`, `visits`, `captures`, and `last_seen` timestamp.
+- `sensor.ya_wamf_last_bird_detected`: The most recently identified species, along with its confidence `score` and camera name.
+- `sensor.ya_wamf_last_detection_time`: Timestamp of the most recent feeder sighting.
+- `sensor.ya_wamf_bird_count_24h`: Rolling 24-hour bird count.
+- `camera.ya_wamf_latest_bird_snapshot`: Cropped snapshot of the latest feeder visitor.
+
+Since the integration queries YA-WAMF directly on a 30-second polling interval, today's species list stays in sync even if I delete or reclassify a false positive in the YA-WAMF web UI.
+
+> Note: The `sensor.ya_wamf_visits_today` entity (with `last_seen` timestamps) requires YA-WAMF `v2.26.4` or newer (Home Assistant integration `v1.2.0+`). If you assign the YA-WAMF device to a Home Assistant area, newer versions of Home Assistant may prefix the entity ID with your area name (for example, `sensor.back_ya_wamf_visits_today`). If that happens, either rename its entity ID to `sensor.ya_wamf_visits_today` or update the card templates below to match.
+
+##### Recorder Notes
+
+In my BirdNET-Go post, I excluded the summary sensors from Home Assistant's `recorder` so the large species list wouldn't bloat the database on every change. I also paired those sensors with `persisted_data` template sensors so my notification automations wouldn't lose track of `from_state` and `to_state` across a reboot.
+
+You don't need either workaround for YA-WAMF. The integration already marks the `species` attribute on `sensor.ya_wamf_visits_today` as unrecorded inside Home Assistant. That means Home Assistant only records the lightweight visit count in its database, while the dashboard cards still read the full live `species` attribute. And since YA-WAMF handles my bird sighting notifications directly, nothing is watching `from_state` / `to_state` on it anyway.
+
+#### Home Assistant Cards
+
+![Home Assistant dashboard cards showing bird detections and sightings](/assets/img/2026/12/bird-detections-and-sightings.png)*Cross-confirmed detections and sightings between BirdNET-Go and Yet Another WhosAtMyFeeder (YA-WAMF)*
+
+Now that both YA-WAMF and BirdNET-Go are feeding data into Home Assistant, I updated my bird dashboard to cross-reference what's being _seen_ at the feeders with what's being _heard_ around the yard.
+
+On the left is an updated version of my BirdNET-Go daily sparkline card. On the right is a "Latest Sightings" section with my feeder camera, the latest YA-WAMF snapshot and cross-referenced info, and a few basic YA-WAMF entities underneath.
+
+##### Card: Daily Species Summary With Sparklines (Cross-Referenced)
+
+> Requires: The [native YA-WAMF integration](#home-assistant-sensors) (`sensor.ya_wamf_visits_today`) and [Sensor for Daily Species Summary (BirdNET-Go)](/blog/2025/05/backyard-bird-tracking-with-ai/#sensor-for-daily-species-summary)
+
+This is an updated version of the [Daily Species Summary With Sparklines](/blog/2025/05/backyard-bird-tracking-with-ai/#card-daily-species-summary-with-sparklines) markdown card from my BirdNET-Go post. It still shows today's BirdNET-Go detections, eBird links, and the 14-bar sparklines from 6AM-6PM. The difference is that it now pulls in `sensor.ya_wamf_visits_today` to mix in the feeder sightings (filtering out `"Unknown Bird"` entries so unidentified captures don't skew the named species list).
+
+At the top of the card, it checks if any species visited the feeder today without being heard by BirdNET-Go. If there are any, it lists them out under `🔇 Seen at Feeder, Not Heard Today:` along with their visit count and last seen time. If every species seen at the feeder was _also_ heard on BirdNET-Go, it shows a short confirmation line instead.
+
+Inside the main BirdNET-Go table, any species that also showed up at the feeder today gets a `📸` icon next to its name. At the bottom, the footer shows the totals for both Audio Detections and Feeder Visits for the day.
+
+<details markdown="block">
+
+<summary>[Yaml] Home Assistant Card - Daily Summary with Sparklines (Cross-Referenced)</summary>
+
+{% raw %}
+```yaml
+# version 1.0
+type: markdown
+content: |-
+  {% if has_value('sensor.birdnet_daily_summary') %}
+  {% set species_data = state_attr('sensor.birdnet_daily_summary', 'species_list') %}
+  {%- set feeder_data = (state_attr('sensor.ya_wamf_visits_today', 'species') or []) | rejectattr('name', 'eq', 'Unknown Bird') | list -%}
+  {%- set seen_names = feeder_data | map(attribute='name') | map('lower') | list -%}
+  {% if species_data and species_data | count > 0 %}
+  {%- set heard_names = species_data | map(attribute='common_name') | map('lower') | list -%}
+  {%- set ns = namespace(silent=[]) -%}
+  {%- for f_bird in feeder_data -%}
+    {%- if (f_bird.name | lower) not in heard_names -%}
+      {%- set ns.silent = ns.silent + [f_bird] -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if ns.silent | count > 0 -%}
+  **🔇 Seen at Feeder, Not Heard Today:**
+  {% for b in ns.silent %}
+  {%- set seen_dt = as_datetime(b.last_seen, none) -%}
+  - {{ b.name }} ({{ b.visits }} {{ 'visit' if b.visits == 1 else 'visits' }}{% if seen_dt != none %}, last seen {{ seen_dt | as_local | as_timestamp | timestamp_custom('%H:%M', true) }}{% endif %})
+  {% endfor %}
+  ---
+  {% elif feeder_data | count > 0 -%}
+  ✅ **All {{ feeder_data | count }} feeder species seen today were also heard on BirdNET-Go.**
+
+  ---
+  {% endif -%}
+  Last Heard | Species | Count | Sparkline (6AM-6PM)
+  :-- | :-- | :-- | --
+  {% for bird in species_data | sort(attribute='latest_heard', reverse=true) | sort(attribute='count', reverse=true) %}
+  {#- Basic Info -#}
+  {%- set time = bird.get('latest_heard', '00:00:00') -%}
+  {%- set name = bird.get('common_name', 'Unknown') -%}
+  {%- set count = bird.get('count', 0) -%}
+  {%- set species_code = bird.get('species_code', '') -%}
+  {%- set ebird_url = "https://ebird.org/species/" ~ species_code -%}
+  {%- set badge = ' 📸' if (name | lower in seen_names) else '' -%}
+  {#--- Sparkline Calculation (Full Day Aggregated - 14 slots) ---#}
+  {%- set hourly = bird.hourly_counts -%}
+  {%- set sparkline_str = "N/A" -%} {#- Default value -#}
+  {%- if hourly is defined and hourly is iterable and hourly | count == 24 -%}
+    {#- Aggregate counts: [0-6], 6..18, [18-24] (14 slots total, safe concatenation) -#}
+    {%- set early_sum = hourly[0:6] | sum -%}
+    {%- set middle_part = hourly[6:18] -%}
+    {%- set late_sum = hourly[18:24] | sum -%}
+    {%- set aggregated_counts = [early_sum] + middle_part + [late_sum] -%}
+
+    {# Check if list has expected count before finding max #}
+    {%- if aggregated_counts | count == 14 -%}
+      {#- Find Max for Scaling -#}
+      {%- set max_val = aggregated_counts | max -%}
+
+      {#- Define Sparkline Characters (7 levels, U+2581 to U+2587) -#}
+      {%- set spark_chars = ['▁', '▂', '▃', '▄', '▅', '▆', '▇'] -%}
+      {%- set sparkline = namespace(text="") -%}
+
+      {%- for v in aggregated_counts -%}
+        {#- Map value to character index (0-6), scale factor 7, max index 6 -#}
+        {%- set char_index = ([0, (v * 7 / max_val)|int , 6] | sort)[1] if max_val > 0 else 0 -%}
+        {#- Append character -#}
+        {%- set sparkline.text = sparkline.text ~ spark_chars[char_index] -%}
+      {%- endfor -%}
+      {%- set sparkline_str = sparkline.text -%}
+    {%- else -%}
+      {%- set sparkline_str = "?" * 12 -%}
+    {%- endif -%}
+  {%- endif -%}
+  {#--- End Sparkline Calculation ---#}
+
+  {#- Output Row -#}
+  {{ today_at(time) | as_timestamp | timestamp_custom('%H:%M', true) }} | {% if species_code | length >= 1 and species_code | length <= 7 %}[{{ name }}]({{ ebird_url }}){% else %}{{ name }}{% endif %}{{ badge }} | {{ count }} | {{ sparkline_str }}
+  {% endfor %}
+
+  ---
+  {{ species_data | sum(attribute='count') | int }} Audio Detections ({{ species_data | count }} Species)
+  {%- if feeder_data | count > 0 %}
+  {{ feeder_data | sum(attribute='visits') | int }} Feeder Visits ({{ feeder_data | count }} Species 📸)
+  {%- endif %}
+  {% else %}
+  No bird species data available or list is empty.
+  {% endif %}
+  {% else %}
+  BirdNET-Go API is not available.
+  {% endif %}
+```
+{% endraw %}
+
+</details>
+
+##### Card: Latest Sightings
+
+> Requires: The [native YA-WAMF integration](#home-assistant-sensors) and both [BirdNET-Go sensors](/blog/2025/05/backyard-bird-tracking-with-ai/#home-assistant-sensors) (`sensor.birdnet_daily_summary` and `sensor.birdnet_species_summary`)
+
+Next to the sparkline card, I have a "Latest Sightings" section on my dashboard that puts all of the feeder cards together in one spot. It's built as a `grid` section in Home Assistant's Sections view and includes a few pieces.
+
+First, on the left half under the **Latest Sightings** heading is a `picture-entity` card for `camera.bird_cam_1`. This gives me a quick live look at the feeders right next to the most recent sighting. You'll want to swap `camera.bird_cam_1` out for your own camera entity (or remove that card altogether if you only want the snapshot stack).
+
+Next to it on the right half is a `vertical-stack` that pairs YA-WAMF's cropped bird snapshot (`camera.ya_wamf_latest_bird_snapshot`) with a markdown card underneath. Tapping the snapshot opens the standard `more-info` dialog if I want a closer look.
+
+The markdown card grabs the species and timestamp from `sensor.ya_wamf_last_bird_detected` and `sensor.ya_wamf_last_detection_time`. It then checks that species against `sensor.ya_wamf_visits_today` and both BirdNET-Go sensors. If it finds a matching `species_code` in `sensor.birdnet_species_summary`, it turns the bird's name into an eBird link. It also shows YA-WAMF's confidence score, how long ago the bird visited, and how many times that species has visited today.
+
+Underneath that, it checks BirdNET-Go to see if the bird in the photo has been heard too. Depending on what it finds, it shows one of three things:
+
+- `🔊 Heard Today` with the detection count and last heard time
+- `🔇 Silent Visitor Today` if BirdNET-Go has heard it before, just not today (along with when it was last heard)
+- `🔇 Visual-Only Species` if BirdNET-Go has _never_ detected that species
+
+Before the first bird visits in the morning, the card switches over to show `🌙 No feeder visits yet today.` along with the previous visitor. That way it doesn't sit there looking broken or stale.
+
+Last, right below the cameras is a `Who's At My Feeder?` heading with a simple `entities` card. It shows the basic native YA-WAMF sensors (`sensor.ya_wamf_bird_count_24h`, `sensor.ya_wamf_last_bird_detected`, and `sensor.ya_wamf_last_detection_time`) for a quick look at the rolling 24-hour count and last detection time.
+
+> Note: Since this YAML is a full `type: grid` section from a Home Assistant Sections view, you can paste it into a section using `Edit section > Edit in YAML`. If you're using a Masonry view, you can pull out the individual `vertical-stack` and `entities` cards instead.
+
+<details markdown="block">
+
+<summary>[Yaml] Home Assistant Section - Latest Sightings &amp; Who's At My Feeder</summary>
+
+{% raw %}
+```yaml
+# version 1.0
+type: grid
+cards:
+  - type: heading
+    heading: Latest Sightings
+    heading_style: title
+    icon: mdi:home-sound-in
+  - show_state: false
+    show_name: false
+    camera_view: auto
+    fit_mode: cover
+    type: picture-entity
+    entity: camera.bird_cam_1
+    camera_image: camera.ya_wamf_latest_bird_snapshot
+    show_entity_picture: false
+    name:
+      type: entity
+    grid_options:
+      columns: 6
+      rows: auto
+    aspect_ratio: '14:9'
+  - type: vertical-stack
+    cards:
+      - type: picture-entity
+        entity: camera.ya_wamf_latest_bird_snapshot
+        name: Latest Feeder Visitor
+        show_state: false
+        show_name: false
+        tap_action:
+          action: more-info
+      - type: markdown
+        content: |-
+          {%- set entity_bird = 'sensor.ya_wamf_last_bird_detected' -%} {%- set entity_time = 'sensor.ya_wamf_last_detection_time' -%}
+          {%- set seen_bird = states(entity_bird) -%} {%- set seen_time = states(entity_time) -%} {%- set seen_conf = state_attr(entity_bird, 'score') -%}
+          {%- if seen_bird not in ['unknown', 'unavailable', 'None', 'none', ''] -%}
+            {%- set seen_dt = as_datetime(seen_time, none) -%}
+            {%- set seen_str = relative_time(seen_dt) ~ ' ago' if seen_dt != none else seen_time -%}
+            {%- set seen_today = seen_dt != none and (seen_dt | as_local).date() == now().date() -%}
+
+            {%- set daily_list = state_attr('sensor.birdnet_daily_summary', 'species_list') or [] -%}
+            {%- set overall_list = state_attr('sensor.birdnet_species_summary', 'species_list') or [] -%}
+            {%- set feeder_list = state_attr('sensor.ya_wamf_visits_today', 'species') or [] -%}
+
+            {%- set daily_match = daily_list | selectattr('common_name', 'match', '(?i)^' ~ seen_bird ~ '$') | list -%}
+            {%- set overall_match = overall_list | selectattr('common_name', 'match', '(?i)^' ~ seen_bird ~ '$') | list -%}
+            {%- set feeder_match = feeder_list | selectattr('name', 'match', '(?i)^' ~ seen_bird ~ '$') | list -%}
+
+            {%- set code = overall_match[0].get('species_code', '') if overall_match else '' -%}
+            {%- set title = '[' ~ seen_bird ~ '](https://ebird.org/species/' ~ code ~ ')' if (code | length >= 1 and code | length <= 7) else seen_bird -%}
+
+            {%- set conf_num = seen_conf | float(0) -%}
+            {%- set conf_pct = (conf_num * 100) | round(0) if conf_num <= 1.0 else conf_num | round(0) -%}
+
+            {%- if seen_today -%}
+              {%- set species_visits = feeder_match[0].get('visits', 1) if feeder_match else 1 -%}
+              {%- if daily_match | count > 0 -%}
+                {%- set b = daily_match[0] -%}
+                {%- set heard_t = today_at(b.latest_heard) if ':' in (b.latest_heard | string) and 'T' not in (b.latest_heard | string) else as_datetime(b.latest_heard, none) -%}
+                {%- set audio_line = '🔊 **Heard Today:** ' ~ b.count ~ ' times (last heard at ' ~ (heard_t | as_timestamp | timestamp_custom('%H:%M', true) if heard_t != none else b.latest_heard) ~ ')' -%}
+              {%- elif overall_match | count > 0 -%}
+                {%- set last_heard_dt = as_datetime(overall_match[0].last_heard, none) -%}
+                {%- set audio_line = '🔇 **Silent Visitor Today:** Not heard today on BirdNET-Go (last heard ' ~ (relative_time(last_heard_dt) if last_heard_dt != none else overall_match[0].last_heard) ~ ' ago)' -%}
+              {%- else -%}
+                {%- set audio_line = '🔇 **Visual-Only Species:** Seen at the feeder, but *never* detected by BirdNET-Go' -%}
+              {%- endif -%}
+          ### {{ title }}{% if conf_num > 0 %} ({{ conf_pct }}%){% endif %}
+          📸 **Seen at Feeder:** {{ seen_str }} ({{ species_visits }} {{ 'visit' if species_visits == 1 else 'visits' }} today)<br>{{ audio_line }}
+            {%- else -%}
+              {%- if daily_match | count > 0 -%}
+                {%- set b = daily_match[0] -%}
+                {%- set heard_t = today_at(b.latest_heard) if ':' in (b.latest_heard | string) and 'T' not in (b.latest_heard | string) else as_datetime(b.latest_heard, none) -%}
+                {%- set audio_line = '🔊 **Heard Today:** ' ~ b.count ~ ' times (last heard at ' ~ (heard_t | as_timestamp | timestamp_custom('%H:%M', true) if heard_t != none else b.latest_heard) ~ ')' -%}
+              {%- elif overall_match | count > 0 -%}
+                {%- set last_heard_dt = as_datetime(overall_match[0].last_heard, none) -%}
+                {%- set audio_line = '🔊 **Last Heard on BirdNET-Go:** ' ~ (relative_time(last_heard_dt) ~ ' ago' if last_heard_dt != none else overall_match[0].last_heard) -%}
+              {%- else -%}
+                {%- set audio_line = '🔇 **Visual-Only Species:** Never detected by BirdNET-Go' -%}
+              {%- endif -%}
+          ### {{ title }}{% if conf_num > 0 %} ({{ conf_pct }}%){% endif %}
+          🌙 **No feeder visits yet today.**<br>📸 **Previous Visitor:** {{ seen_str }}<br>{{ audio_line }}
+            {%- endif -%}
+          {%- else -%} No recent feeder detections. {%- endif -%}
+    grid_options:
+      columns: 6
+  - type: heading
+    icon: mdi:greenhouse
+    heading: Who's At My Feeder?
+    heading_style: title
+  - type: entities
+    entities:
+      - entity: sensor.ya_wamf_bird_count_24h
+      - entity: sensor.ya_wamf_last_bird_detected
+      - entity: sensor.ya_wamf_last_detection_time
+```
+{% endraw %}
+
+</details>
+
 ## Conclusion
 
-Not every bird makes calls year-round. This allows me to be aware what birds are at my feeder so I can ajust and put ou the appropriate food throughout the year.
+Not every bird makes calls year-round. My new setup helps me catch the ones whose behavior caused them to go unnoticed before. With BirdNET-GO as my ears and YA-WAMF as my eyes, I can better understand my backyard birds.  
+
+![Collage of 20 different birds recorded by my bird feeder camera](/assets/img/2026/12/bird-feeder-collage.jpg)*Collage of bird species that my feeder camera has captured in the last few months*

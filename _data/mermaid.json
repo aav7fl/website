@@ -14,6 +14,19 @@
         "groups": 24
       }
     },
+    "2d016f1b9b20437a": {
+      "src": "/assets/img/2026/12/cataloging-birds-at-feeder-diagram-1.svg",
+      "width": 717,
+      "height": 950,
+      "alt": "Architecture diagram showing how the feeder camera streams video to Frigate and audio to BirdNET-Go, how MQTT connects Frigate and BirdNET-Go to YA-WAMF for species identification and audio cross-referencing, and how Home Assistant displays the combined data and sends feeder reminders.",
+      "source": "_posts/2026-12-06-cataloging-birds-at-feeder.md",
+      "structure": {
+        "labels": 18,
+        "text": "3595683fba49",
+        "paths": 23,
+        "groups": 62
+      }
+    },
     "3f128b23e5289978": {
       "src": "/assets/img/2026/08/custom-ozlo-sleepbuds-sounds-diagram-1.svg",
       "width": 1177,
@@ -64,19 +77,6 @@
         "text": "e54a683e5b8c",
         "paths": 12,
         "groups": 39
-      }
-    },
-    "98b696ac2e8bc36a": {
-      "src": "/assets/img/2026/12/tracking-bird-feeder-visitors-diagram-1.svg",
-      "width": 717,
-      "height": 986,
-      "alt": "Architecture diagram showing how the feeder camera streams video to Frigate and audio to BirdNET-Go, how MQTT connects Frigate and BirdNET-Go to YA-WAMF for species identification and audio cross-referencing, and how Home Assistant displays the combined data and sends feeder reminders.",
-      "source": "_posts/2026-12-06-tracking-bird-feeder-visitors.md",
-      "structure": {
-        "labels": 18,
-        "text": "648b2335d1cf",
-        "paths": 23,
-        "groups": 62
       }
     },
     "e0d67f847b900f87": {
