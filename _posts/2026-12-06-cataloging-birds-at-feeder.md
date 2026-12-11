@@ -5,10 +5,10 @@ date: '2026-12-06 22:52'
 #updated: '2026-12-06 22:52'
 comments: true
 image:
-  path: /assets/img/2026/12/bird-feeder-collage.jpg
+  path: /assets/img/2026/12/bird-feeder-collage.webp
   height: 1080
   width: 1440
-alt: Collage of bird species that my bird feeder camera has captured in the last few months
+alt: Collage of different bird species that my bird feeder camera has captured in the last few months. (Left to right) (Row 1) European Starling, American Robin, Northern House Wren, Carolina Wren, Song Sparrow, House Sparrow. (Row 2) Black-capped Chickadee, Northern Cardinal, Ruby-throated Hummingbird, Blue Jay, Dark-eyed Junco, Red-winged Black Bird. (Row 3) Baltimore Oriole, American Goldfinch, White-breasted Nuthatch, House Finch, Cooper's Hawk, White-crowned Sparrow. (Row 4) Mourning Dove, Tufted Titmouse, Downy Woodpecker, Hairy Woodpecker, Reb-bellied Woodpecker, White-throated sparrow.
 published: true
 tag: "large project"
 description: "Using a security camera, Frigate, and YA-WAMF to identify the birds seen at my feeders and compare them with what BirdNET-Go hears."
@@ -44,17 +44,13 @@ But this only covers _part_ of an observation. When birding, they won't always m
 
 </details> -->
 
-## TODO
-
-- Convert images (except banner?) to webp? Keep 800 - 1200 wide
-
 ## The Eyes Have It
 
 At the time of writing, I have had the privilege to observe and _photograph_ 193 different bird species! 
 
 - [{{ '/birds' | absolute_url }}](/birds)
 
-I've been slowing building up different skills for listening at spotting birds. In the United State, spring warblers were singing their songs and wearing bright colors. The sound of their songs would lead you right to them. But once fall came around, they lost their bright colors and rarely made any noise.
+I've been slowing building up different skills for listening at spotting birds. In the United States, spring warblers sing their songs and wear bright colors. The sound of their songs lead you right to them. But once fall comes around, they lose their bright colors and rarely made any noise.
 
 This contrast made it painfully obvious to me that my BirdNET-Go instance at home was probably missing many bird families in the fall whom were staying quiet. (Obviously not warblers, those generally don't visit a feeder)
 
@@ -89,7 +85,7 @@ Going wireless (or at least Reolink) was a mistake.
 
 The wireless settings on the Reolink camera were _limited_. The iframes were far too infrequent, my shutter speed choices were limited (rolling shutter was so bad), and the entire stream was bitrate starved. I returned it after a few weeks.
 
-![A Baltimore Oriole flying in front of the security camera](/assets/img/2026/12/baltimore-oriole.jpg)*Blown out highlights, blurry bird feathers, slow rolling shutter, and an unstable RTSP stream from the Reolink Camera.*
+![A Baltimore Oriole flying in front of the security camera](/assets/img/2026/12/baltimore-oriole.webp)*Blown out highlights, blurry bird feathers, slow rolling shutter, and an unstable RTSP stream from the Reolink Camera.*
 
 Instead, I brought out my networking tools and fished a new cable to install a PoE camera. Specifically the `EmpireTech IPC-T58IR-ZE-S3 1/1.8" CMOS 8MP IR 2.7mm–12mm Vari-focal Turret Network Camera`. I chose this because it had:
 
@@ -97,11 +93,11 @@ Instead, I brought out my networking tools and fished a new cable to install a P
 - _All_ of the manual options I could hope fore (framerate, bitrate, codec settings)
 - A fair sized sensor to handle the morning light at the feeder
 
-![A security camera mounted to a pole on a deck railing watching two bird feeders](/assets/img/2026/12/bird-feeder-camera-setup.jpg)*My security camera pointed directly at two of my bird feeders*
+![A security camera mounted to a pole on a deck railing watching two bird feeders](/assets/img/2026/12/bird-feeder-camera-setup.webp)*My security camera pointed directly at two of my bird feeders*
 
 I mounted my camera by attaching a J Type wall bracket to an HDPE block (with silicone feet) clamped to my deck railing. It's easy to un-clamp and move, and the standoffs provide drainage between the HDPE block and the deck railing.
 
-![A birdbath sitting behind the bird feeder camera setup](/assets/img/2026/12/birdbath.jpg)*A birdbath with a powered fountain (for sound) is a great way to draw passing birds into the feeder setup.*
+![A birdbath sitting behind the bird feeder camera setup](/assets/img/2026/12/birdbath.webp)*A birdbath with a powered fountain (for sound) is a great way to draw passing birds into the feeder setup.*
 
 > Shout out to [chasem12345](https://github.com/chasem12345) and their [AWESOME implementation of an idea](https://github.com/chasem12345/BackyardBirding). They use one camera to detect where a bird has landed on their post of feeders, and command a second PTZ camera to zoom in on that spot to produce a _super high quality_ image for their AI detection. I didn't go this route, but I really want other people to know about it.
 
@@ -148,11 +144,11 @@ This past summer, I learned of `Yet Another WhosAtMyFeeder`. It was relatively n
 
 The project defines itself as:
 
-> YA-WAMF (Yet Another WhosAtMyFeeder) is an open-source, AI-powered bird-identification app for Frigate NVR that classifies birds at your feeder using local TensorFlow Lite models and shows them in a real-time dashboard.
+> "an open-source, AI-powered bird-identification app for Frigate NVR that classifies birds at your feeder using local TensorFlow Lite models and shows them in a real-time dashboard."
 
 _Perfect_. That looked like everything I wanted.
 
-![YetAnother-WhosAtMyFeeder dashboard showing the most recent species detected](/assets/img/2026/12/ya-wamf-explore.jpg)*YA-WAMF's explore tab showing the most recent species detected.*
+![YetAnother-WhosAtMyFeeder dashboard showing the most recent species detected](/assets/img/2026/12/ya-wamf-explore.webp)*YA-WAMF's explore tab showing the most recent species detected.*
 
 Just like the original project, YA-WAMF takes the bird events detected by Frigate and tries to identify the species. But this has a few tricks over the original project. Just to name my favorites:
 
@@ -168,7 +164,7 @@ Just like the original project, YA-WAMF takes the bird events detected by Frigat
 
 It allows a user to select whichever model they feel is most appropriate for whatever hardware they want to throw at this. When I first started, I was using `RoPE ViT-B14`. It worked pretty well on my hardware, but it was frequently having trouble differentiating the differences between the **Downy Woodpecker** and **Hairy Woodpecker** on my camera setup seen below.
 
-![Collage showing a Downy Woodpecker, Hairy Woodpecker, Hairy Woodpecker, and Red-bellied Woodpecker on the same suet cake feeder.](/assets/img/2026/12/suet-cake-collage.jpg)*(Left photo) Downy Woodpecker (smaller) facing a  Hairy Woodpecker (larger). <br>(Right photo) Hairy Woodpecker getting surprised by a Red-bellied Woodpecker.*
+![Collage showing a Downy Woodpecker, Hairy Woodpecker, Hairy Woodpecker, and Red-bellied Woodpecker on the same suet cake feeder.](/assets/img/2026/12/suet-cake-collage.webp)*(Left photo) Downy Woodpecker (smaller) facing a  Hairy Woodpecker (larger). <br>(Right photo) Hairy Woodpecker getting surprised by a Red-bellied Woodpecker.*
 
 So I opted for the `EVA-02-Large` model, which has performed much better (but it is definitely more demanding). In fact, on my busiest days, my server was falling behind with a load peaking at 700% of my system's capacity! I'd go to bed and I'd still be waiting for it to process 400 clips! My poor computer just couldn't keep up with everything else I was running (like BirdNET-Go!). 
 
@@ -184,10 +180,9 @@ YA-WAMF can "learn from my corrections". Which they say will "use your manual co
 
 Every manual species correction is logged with a timestamp in `speciesid.db` (`classification_feedback`). Looking at my last ~7 weeks of data (186 corrections across ~11,200 detections on `eva02_large_inat21`), my correction rate has been cut in half:
 
-## TODO: Format table with CSS or some other table format to make it readable on blog post page. Columns and rows have no border right now. Look at previous blog posts for examples
-
+{: .table-post}
 | Window | Detections | Corrections | Corrections / Day | Correction Rate |
-| --- | ---: | ---: | ---: | ---: |
+| :--- | ---: | ---: | ---: | ---: |
 | First 24 days (Oct 19 – Nov 11) | 6,137 | 125 | 5.4 | **2.04%** |
 | Next 24 days (Nov 12 – Dec 5) | 5,092 | 52 | 2.1 | **1.02%** |
 | Last 14 days (Nov 23 – Dec 6) | 2,840 | 29 | 2.1 | **1.02%** |
@@ -202,11 +197,11 @@ Honestly, that's pretty good.
 
 YA-WAMF has some really nice charts that help visualize recorded data from the cameras. One chart shows a larger view of the detections over time.
 
-![YetAnother-WhosAtMyFeeder dashboard showing the species detected over time](/assets/img/2026/12/ya-wamf-captures-over-time.png)*YA-WAMF's detections over time.*
+![YetAnother-WhosAtMyFeeder dashboard showing the species detected over time](/assets/img/2026/12/ya-wamf-captures-over-time.webp)*YA-WAMF's detections over time.*
 
 Another helps understand what hours (or days) the feeder is most busy. It can be further filtered by species.
 
-![YetAnother-WhosAtMyFeeder dashboard showing a heatmap of when birds visit the feeder](/assets/img/2026/12/ya-wamf-feeder-heatmap.png)*A heatmap showing when the feeders are the busiest in the last 30 days.*
+![YetAnother-WhosAtMyFeeder dashboard showing a heatmap of when birds visit the feeder](/assets/img/2026/12/ya-wamf-feeder-heatmap.webp)*A heatmap showing when the feeders are the busiest in the last 30 days.*
 
 But the biggest boon was confirming my theory that there were _backyard birds_ who were still around, but I didn't notice because I didn't hear them on BirdNET-Go. Now they were seen.
 
@@ -214,11 +209,11 @@ In this visual, I am filtering bird detections from the last 30 days for birds t
 
 _¹A visit at my feeder is a group of detections with no more than 60 seconds between each detection._
 
-![YetAnother-WhosAtMyFeeder dashboard showing birds that were only seen](/assets/img/2026/12/ya-wamf-seen.jpg)*YA-WAMF showing which birds were seen the most, but have no matching BirdNET-Go audio detection nearby.*
+![YetAnother-WhosAtMyFeeder dashboard showing birds that were only seen](/assets/img/2026/12/ya-wamf-seen.webp)*YA-WAMF showing which birds were seen the most, but have no matching BirdNET-Go audio detection nearby.*
 
 But when I look to see detections that were _both_ seen and heard, the Tufted Titmouse isn't even in the top 6! That is a bird who was clearly present but completely flying under my radar.
 
-![YetAnother-WhosAtMyFeeder dashboard showing birds that were seen and heard](/assets/img/2026/12/ya-wamf-seen-and-heard.jpg)*YA-WAMF showing which bird detections were seen along with a matching BirdNET-Go audio detection nearby.*
+![YetAnother-WhosAtMyFeeder dashboard showing birds that were seen and heard](/assets/img/2026/12/ya-wamf-seen-and-heard.webp)*YA-WAMF showing which bird detections were seen along with a matching BirdNET-Go audio detection nearby.*
 
 ## Acting on My Data with Home Assistant
 
@@ -226,7 +221,7 @@ How can I act on my new data?
 
 I've built two useful integrations into Home Assistant involving my bird feeders. 
 
-> Note that YA-WAMF has been introducing new features like bird feeder refill tracking and cataloging garden animals. Keep an eye on the project as it's continuing to grow.
+> Note that YA-WAMF has been introducing new features like bird feeder refill tracking and cataloging garden animals. Keep an eye on the project as it continues to grow.
 
 ### System Overview
 
@@ -293,11 +288,11 @@ Unlike my [BirdNET-Go post](/blog/2025/05/backyard-bird-tracking-with-ai/#notifi
 
 I _do_ have one bird feeder automation in Home Assistant though. It's all about keeping raccoons away.
 
-![A raccoon eating from a bird feeder in the middle of the night](/assets/img/2026/12/raccoon.jpg)*A raccoon finding something interesting in my bird feeder.*
+![A raccoon eating from a bird feeder in the middle of the night](/assets/img/2026/12/raccoon.webp)*A raccoon finding something interesting in my bird feeder.*
 
 If we leave our bird feeder outside overnight, raccoons will find it and make a mess of things. Because of that, we bring the feeder inside at night and hang it back out in the morning. The problem is that it's _really_ easy to forget to bring it in after dark, or forget to put it back out the next morning.
 
-> I also have an automation that detects when a racocoon is present. It will turn the lights on and leave a persistant chip on my Home Assistant dashboard until I acknoledge it. That allows me to review and remove whatever the raccoons were going after. So far I haven't seen any in a few months since I started removing the bird feeders overnight.
+> I also have an automation that detects when a raccoon is present. It will turn the lights on and leave a persistent chip on my Home Assistant dashboard until I acknowledge it. That allows me to review and remove whatever the raccoons were going after. So far I haven't seen any in a few months since I started removing the bird feeders overnight.
 
 Since `camera.bird_cam_1` is already pointed right at the feeders and running through [Frigate](https://frigate.video/), I used Frigate's **Custom State Classification** feature to keep track of whether the feeder is out there.
 
@@ -577,7 +572,7 @@ You don't need either workaround for YA-WAMF. The integration already marks the 
 
 #### Home Assistant Cards
 
-![Home Assistant dashboard cards showing bird detections and sightings](/assets/img/2026/12/bird-detections-and-sightings.png)*Cross-confirmed detections and sightings between BirdNET-Go and Yet Another WhosAtMyFeeder (YA-WAMF)*
+![Home Assistant dashboard cards showing bird detections and sightings](/assets/img/2026/12/bird-detections-and-sightings.webp)*Cross-confirmed detections and sightings between BirdNET-Go and Yet Another WhosAtMyFeeder (YA-WAMF)*
 
 Now that both YA-WAMF and BirdNET-Go are feeding data into Home Assistant, I updated my bird dashboard to cross-reference what's being _seen_ at the feeders with what's being _heard_ around the yard.
 
@@ -820,4 +815,4 @@ cards:
 
 Not every bird makes calls year-round. My new setup helps me catch the ones whose behavior caused them to go unnoticed before. With BirdNET-GO as my ears and YA-WAMF as my eyes, I can better understand my backyard birds.  
 
-![Collage of 20 different birds recorded by my bird feeder camera](/assets/img/2026/12/bird-feeder-collage.jpg)*Collage of bird species that my feeder camera has captured in the last few months*
+![Collage of different bird species that my bird feeder camera has captured in the last few months. (Left to right) (Row 1) European Starling, American Robin, Northern House Wren, Carolina Wren, Song Sparrow, House Sparrow. (Row 2) Black-capped Chickadee, Northern Cardinal, Ruby-throated Hummingbird, Blue Jay, Dark-eyed Junco, Red-winged Black Bird. (Row 3) Baltimore Oriole, American Goldfinch, White-breasted Nuthatch, House Finch, Cooper's Hawk, White-crowned Sparrow. (Row 4) Mourning Dove, Tufted Titmouse, Downy Woodpecker, Hairy Woodpecker, Reb-bellied Woodpecker, White-throated sparrow.](/assets/img/2026/12/bird-feeder-collage.webp)*Collage of different bird species that my feeder camera has captured in the last few months*
