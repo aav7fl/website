@@ -562,7 +562,6 @@ Now that both YA-WAMF and BirdNET-Go are feeding data into Home Assistant, I can
 
 ##### Card 1: Updated Sparklines
 
-
 > Requires: The [native YA-WAMF integration](#home-assistant-sensors) (`sensor.ya_wamf_visits_today`) and [Sensor for Daily Species Summary (BirdNET-Go)](/blog/2025/05/backyard-bird-tracking-with-ai/#sensor-for-daily-species-summary)
 
 ![Home Assistant dashboard card showing cross-confirmed bird detections](/assets/img/2026/12/bird-cross-detections.webp)*Cross-confirmed detections and sightings between BirdNET-Go and Yet Another WhosAtMyFeeder (YA-WAMF)*
@@ -674,11 +673,9 @@ content: |-
 
 ![Home Assistant dashboard cards showing latest bird sightings from YA-WAMF](/assets/img/2026/12/bird-sightings.webp)*Bird sightings from Yet Another WhosAtMyFeeder (YA-WAMF)*
 
-Next to the sparkline card, I have a "Latest Sightings" section on my dashboard that puts all of the feeder cards together in one spot. It's built as a `grid` section in Home Assistant's Sections view and includes a few pieces.
+On the left half under the `Latest Sightings` heading is a `picture-entity` card for `camera.bird_cam_1`. This gives me a quick live look at the feeders right next to the most recent sighting. You'll want to swap `camera.bird_cam_1` out for your own camera entity (or remove that card altogether if you only want the snapshot stack).
 
-First, on the left half under the **Latest Sightings** heading is a `picture-entity` card for `camera.bird_cam_1`. This gives me a quick live look at the feeders right next to the most recent sighting. You'll want to swap `camera.bird_cam_1` out for your own camera entity (or remove that card altogether if you only want the snapshot stack).
-
-Next to it on the right half is a `vertical-stack` that pairs YA-WAMF's cropped bird snapshot (`camera.ya_wamf_latest_bird_snapshot`) with a markdown card underneath. Tapping the snapshot opens the standard `more-info` dialog if I want a closer look.
+Next to it, on the right half, is a `vertical-stack` that pairs YA-WAMF's cropped bird snapshot (`camera.ya_wamf_latest_bird_snapshot`) with a markdown card underneath.
 
 The markdown card grabs the species and timestamp from `sensor.ya_wamf_last_bird_detected` and `sensor.ya_wamf_last_detection_time`. It then checks that species against `sensor.ya_wamf_visits_today` and both BirdNET-Go sensors. If it finds a matching `species_code` in `sensor.birdnet_species_summary`, it turns the bird's name into an eBird link. It also shows YA-WAMF's confidence score, how long ago the bird visited, and how many times that species has visited today.
 
@@ -800,6 +797,6 @@ cards:
 
 ## Conclusion
 
-Not every bird makes calls year-round. My new setup helps me catch the ones whose behavior caused them to go unnoticed before. With BirdNET-GO as my ears and YA-WAMF as my eyes, I can better understand my backyard birds.  
+Not every bird makes a call year-round. My new setup helps me catch the ones whose behavior caused them to go unnoticed before. With BirdNET-GO as my ears and YA-WAMF as my eyes, I can better understand my backyard birds. 🐦
 
 ![Collage of different bird species that my bird feeder camera has captured in the last few months. (Left to right) (Row 1) European Starling, American Robin, Northern House Wren, Carolina Wren, Song Sparrow, House Sparrow. (Row 2) Black-capped Chickadee, Northern Cardinal, Ruby-throated Hummingbird, Blue Jay, Dark-eyed Junco, Red-winged Black Bird. (Row 3) Baltimore Oriole, American Goldfinch, White-breasted Nuthatch, House Finch, Cooper's Hawk, White-crowned Sparrow. (Row 4) Mourning Dove, Tufted Titmouse, Downy Woodpecker, Hairy Woodpecker, Reb-bellied Woodpecker, White-throated sparrow.](/assets/img/2026/12/bird-feeder-collage.webp)*Collage of different bird species that my feeder camera has captured in the last few months*
