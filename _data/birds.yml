@@ -2900,3 +2900,18 @@
   notes: ""
   source_filename: DSCN2005.jpg
   source_id: DSCN2005.jpg_20261205T135121_86726e89
+- species_common: Snow Goose
+  species_scientific: Anser caerulescens
+  banding_code: SNGO
+  slug: snow-goose
+  filename: snow-goose.webp
+  family: Anatidae
+  sibley_category: Waterfowl
+  sibley_category_order: 1
+  taxonomic_order: 268
+  ebird_code: snogoo
+  date_taken: '2026-12-12T11:23:15'
+  location: Kent County, MI
+  notes: ""
+  source_filename: DSCN2242.jpg
+  source_id: DSCN2242.jpg_20261212T112315_7731b502
