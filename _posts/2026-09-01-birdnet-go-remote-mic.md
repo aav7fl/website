@@ -2,7 +2,7 @@
 layout: post
 title: 'My BirdNET-Go Remote Mic Relay Setup'
 date: '2026-09-02 08:53'
-updated: '2026-09-20 21:08'
+updated: '2026-12-21 20:01'
 comments: true
 image:
   path: /assets/img/2026/09/raspberry_pi_sink_ground_final_1.jpg
@@ -26,6 +26,7 @@ My secondary goal was to continue using a single instance of BirdNET-Go for all 
 
 > Changelog:
 > - 2026-09-20: Add mention of `tphakala/birdnet-go-remote-mic`.
+> - 2026-12-21: Switch mic to XLR and add protective cage.
 
 ## Overview
 
@@ -180,6 +181,8 @@ Your options are endless here. A lot of people will recommend either building yo
 I wanted to avoid _another_ rabbit hole, so I decided to purchase a pre-assembled microphone using the EM272. I went with the `SO.1 Omni Microphone (3.5mm variant)`. While XLR inputs are balanced (and less prone to interference), I didn't feel my application warranted researching and purchasing an XLR pre-amp for something that I was only going to be using for AI detection (rather than proper field recordings).
 
 I went with an omnidirectional mic to pick up birds from all directions.
+
+> Update 2026-12-21: After using this for the last 4 months, I decided to switch out the cabling and interface to use XLR. See my [2026-12 Update](#2026-12-update) near the end of this post.
 
 ![SO.1 Omni Microphone magnetically mounted under a deck joist](/assets/img/2026/09/so_1_omni_microphone_under_deck.jpg)*SO.1 Omni Microphone magnetically mounted under a deck joist*
 
@@ -355,3 +358,69 @@ It works.
 This setup has provided me with some good detections of nocturnal birds, fledglings, and distant birds. 
 
 My setup hasn't given me any problems all summer. I'm looking forward to what I'll pick up in the winter after the leaves drop. 🍁🦉
+
+
+## 2026-12 Update
+
+After using the microphone for a few months, I've made a few changes. 
+
+### Cage
+
+I've surrounded my microphone in a stainless steel cage. Well, it's actually a dishwasher basket for pacifiers. But it's stainless steel and has large mesh holes. When the season grew colder, squirrels stole my furry windscreen (probably for nesting material). I had to figure out a way to protect my replacement windscreen. I bought a dishwasher basket, bent the lip a little (to feed the cable through), and screwed it under my deck.
+
+The holes are large enough that they allow sound in, but keep the squirrels out so I don't need to buy _another_ replacement windscreen. If the holes were too small (like in ultrasonic cleaner baskets), the water would bridge the holes and possibly freeze. That would block sound from getting in.
+
+![SO.1 Omni Microphone mounted inside a stainless steel mesh dishwasher basket under a deck joist](/assets/img/2026/09/microphone-cage.webp)*SO.1 Omni Microphone mounted inside a stainless steel dishwasher basket under the deck*
+
+### XLR
+
+In the summer months, the sound from my original setup was pretty good. But interference started showing up after the leaves dropped. I tried reducing it by running the 3.5mm audio cable through an `FT240-31` ferrite toroid. That only helped reduce some of the interference. I also tried running the Pi off a battery again (with the GPIO ground wire disconnected), but that didn't fix it either. The unbalanced 3.5mm microphone cable was still picking up interference.
+
+![3.5mm microphone cable wound 12 turns in a W1JR crossover wind around an FT240-31 ferrite toroid](/assets/img/2026/09/W1JR-crossover-wind.webp)*12 turns (6 per side) in a W1JR crossover wind around an FT240-31 ferrite toroid*
+
+I caved and switched over to using a balanced XLR connection.
+
+For the microphone, all I needed to do was order a new cable (`SO Standard Series Microphone Cable - XLR`). It plugs straight into the `SO.1`'s mini-XLR connector and steps down 48V phantom power for the EM272 capsule.
+
+On the interface side, I replaced my `Sound Blaster PLAY! 3` (and GPIO ground wire) with a `Focusrite Scarlett Solo 4th Gen USB-C Audio Interface` that I found on sale.
+
+After setting it up on my Mac (to disable MSD mode and update the firmware), I made two minor tweaks on my Raspberry Pi. The first was auto-enabling 48V phantom power on boot. The second was updating my `mediamtx` configuration to capture only the rear XLR channel (`Input 2`/`c1`).
+
+> Focusrite firmware `2452` shifted the Scarlett Solo's control offsets, so I needed kernel `6.18.65` with the `v6.18-f22` patch from [linux-fcp](https://github.com/geoffreybennett/linux-fcp/releases). To check if your kernel already has the fix, run the two `amixer` commands below. If `sget` stays `[on]` instead of snapping back to `[off]`, you're good.
+
+```bash
+# Enable 48V phantom power (`Gen` is the Scarlett's ALSA card name from `arecord -l`)
+amixer -c Gen sset 'Line In 2 Phantom Power' cap
+amixer -c Gen sget 'Line In 2 Phantom Power'
+```
+
+Because the Scarlett resets 48V to off after a power loss, a small systemd service triggered by udev turns it back on automatically whenever the interface connects:
+
+```bash
+sudo tee /etc/systemd/system/scarlett-48v.service > /dev/null <<'EOF'
+[Unit]
+Description=Enable 48V Phantom Power on Focusrite Scarlett Solo 4th Gen
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/amixer -c Gen sset "Line In 2 Phantom Power" cap
+EOF
+
+echo 'ACTION=="add", SUBSYSTEM=="sound", KERNEL=="controlC*", ATTRS{id}=="Gen", TAG+="systemd", ENV{SYSTEMD_WANTS}="scarlett-48v.service"' | sudo tee /etc/udev/rules.d/99-scarlett-48v.rules
+```
+
+Then I updated `~/mediamtx.yml` for the Scarlett's 4-channel capture (`c1` is the rear XLR input):
+
+```yaml
+paths:
+  birdmic:
+    # Captures only Input 2 (rear XLR = c1) from the Scarlett Solo 4th Gen
+    runOnInit: ffmpeg -f alsa -c:a pcm_s32le -thread_queue_size 1024 -ac 4 -ar 48000 -i hw:CARD=Gen,DEV=0 -af "pan=mono|c0=c1,highpass=f=120" -c:a aac -b:a 256k -f rtsp rtsp://localhost:8554/birdmic
+    runOnInitRestart: yes
+```
+
+Here are the results between the microphone using the 3.5mm audio cable and it using the XLR cable.
+
+![Side-by-side 1–15 kHz spectrogram of a Northern Cardinal chip call before (left, 3.5mm) and after (right, XLR)](/assets/img/2026/09/xlr-spectrum-comparison.webp)*Northern Cardinal "chip" call (1–15 kHz, gain-matched): 3.5mm Sound Blaster with ferrite toroid (left) vs. balanced XLR with Scarlett Solo 4th Gen (right)*
+
+I'm embarrassed to see how much of a difference switching to a balanced connection really made (using XLR). I really should have used XLR from the start. 
