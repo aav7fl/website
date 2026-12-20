@@ -140,21 +140,6 @@
   notes: ""
   source_filename: DSC_0933.jpg
   source_id: DSC_0933.jpg_20251025T123518_a7bf03fb
-- species_common: Brown Creeper
-  species_scientific: Certhia americana
-  banding_code: BRCR
-  slug: brown-creeper
-  filename: brown-creeper.webp
-  family: Certhiidae
-  sibley_category: Chickadees, Titmice, Nuthatches, and Creepers
-  sibley_category_order: 23
-  taxonomic_order: 27175
-  ebird_code: brncre
-  date_taken: '2025-12-27T11:13:25'
-  location: Ottawa County, MI
-  notes: ""
-  source_filename: DSCN0079.jpg
-  source_id: DSCN0079.jpg_20251227T111325_55616dea
 - species_common: Red-breasted Nuthatch
   species_scientific: Sitta canadensis
   banding_code: RBNU
@@ -2915,3 +2900,33 @@
   notes: ""
   source_filename: DSCN2242.jpg
   source_id: DSCN2242.jpg_20261212T112315_7731b502
+- species_common: Northern Shrike
+  species_scientific: Lanius borealis
+  banding_code: NSHR
+  slug: northern-shrike
+  filename: northern-shrike.webp
+  family: Laniidae
+  sibley_category: Shrikes and Vireos
+  sibley_category_order: 20
+  taxonomic_order: 21201
+  ebird_code: norshr4
+  date_taken: '2026-12-19T09:09:15'
+  location: Ottawa County, MI
+  notes: ""
+  source_filename: DSCN2613.jpg
+  source_id: DSCN2613.jpg_20261219T090915_d57988e5
+- species_common: Brown Creeper
+  species_scientific: Certhia americana
+  banding_code: BRCR
+  slug: brown-creeper
+  filename: brown-creeper.webp
+  family: Certhiidae
+  sibley_category: Chickadees, Titmice, Nuthatches, and Creepers
+  sibley_category_order: 23
+  taxonomic_order: 27175
+  ebird_code: brncre
+  date_taken: '2026-12-19T12:14:19'
+  location: Ottawa County, MI
+  notes: ""
+  source_filename: DSCN2794.jpg
+  source_id: DSCN2794.jpg_20261219T121419_4ba8502e
