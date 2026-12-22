@@ -2,7 +2,7 @@
 layout: post
 title: 'Giving My Bird Photos a Life Outside My Phone'
 date: '2026-11-07 23:50'
-#updated: '2026-11-07 23:50'
+updated: '2026-12-22 7:24'
 comments: true
 image:
   path: /assets/img/2026/11/bird-displays.png
@@ -306,7 +306,7 @@ For each photo, the script walks me through a few prompts:
 3. Where was it taken? The photo's GPS coordinates (before they're stripped out) are matched against US county boundaries using an offline lookup. Is GPS data missing from the photo? The script offers my recent counties to pick from instead.
 4. Updating a species with a better photo? If I already have the species on my list, the script confirms before overwriting the old photo.
 
-![Bird import script running on a photo of a Limpkin](/assets/img/2026/11/birds-import-script.png)*Import script running on a recent photo I took of a Limpkin*
+![Bird import script running on a photo of a Purple Sandpiper](/assets/img/2026/11/birds-import-script.png)*Import script running on a recent photo I took of a Purple Sandpiper*
 
 Once I've answered the prompts, the photo is converted into an 800px WebP. All metadata is stripped (GPS, camera, timestamps), and a copyright tag is written back in its place. Then the script records the species, date, and county in a data file that Jekyll uses to build the page. 
 
