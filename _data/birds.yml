@@ -2930,3 +2930,48 @@
   notes: ""
   source_filename: DSCN2794.jpg
   source_id: DSCN2794.jpg_20261219T121419_4ba8502e
+- species_common: Northern Mockingbird
+  species_scientific: Mimus polyglottos
+  banding_code: NOMO
+  slug: northern-mockingbird
+  filename: northern-mockingbird.webp
+  family: Mimidae
+  sibley_category: Mockingbirds, Thrashers, and Starlings
+  sibley_category_order: 26
+  taxonomic_order: 28293
+  ebird_code: normoc
+  date_taken: '2026-12-21T10:50:10'
+  location: Ottawa County, MI
+  notes: ""
+  source_filename: DSCN3169.jpg
+  source_id: DSCN3169.jpg_20261221T105010_b96b37ad
+- species_common: Long-tailed Duck
+  species_scientific: Clangula hyemalis
+  banding_code: LTDU
+  slug: long-tailed-duck
+  filename: long-tailed-duck.webp
+  family: Anatidae
+  sibley_category: Waterfowl
+  sibley_category_order: 1
+  taxonomic_order: 762
+  ebird_code: lotduc
+  date_taken: '2026-12-21T15:33:52'
+  location: Ottawa County, MI
+  notes: "Male & Female/Immature male (Nonbreeding plumage)"
+  source_filename: long-tailed-duck-collage.jpg
+  source_id: long-tailed-duck-collage.jpg_20261221T153352_17735cf8
+- species_common: Purple Sandpiper
+  species_scientific: Calidris maritima
+  banding_code: PUSA
+  slug: purple-sandpiper
+  filename: purple-sandpiper.webp
+  family: Scolopacidae
+  sibley_category: Shorebirds
+  sibley_category_order: 9
+  taxonomic_order: 6248
+  ebird_code: pursan
+  date_taken: '2026-12-21T16:29:08'
+  location: Ottawa County, MI
+  notes: ""
+  source_filename: DSCN3924.jpg
+  source_id: DSCN3924.jpg_20261221T162908_7c636d0a
