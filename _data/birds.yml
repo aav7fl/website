@@ -785,21 +785,6 @@
   notes: ""
   source_filename: DSCN0763.jpg
   source_id: DSCN0763.jpg_20260516T142931_ca5b6664
-- species_common: White-crowned Sparrow
-  species_scientific: Zonotrichia leucophrys
-  banding_code: WCSP
-  slug: white-crowned-sparrow
-  filename: white-crowned-sparrow.webp
-  family: Passerellidae
-  sibley_category: Towhees, Sparrows, and Juncos
-  sibley_category_order: 31
-  taxonomic_order: 33441
-  ebird_code: whcspa
-  date_taken: '2026-05-16T19:35:00'
-  location: Mackinac County, MI
-  notes: ""
-  source_filename: DSCN1066.jpg
-  source_id: DSCN1066.jpg_20260516T193500_3e153971
 - species_common: Clay-colored Sparrow
   species_scientific: Spizella pallida
   banding_code: CCSP
@@ -1835,21 +1820,6 @@
   notes: "Nonbreeding adult"
   source_filename: 000153.jpg
   source_id: 000153.jpg_20260821T123804_acdc0e9e
-- species_common: American Herring Gull
-  species_scientific: Larus smithsonianus
-  banding_code: AHGU
-  slug: american-herring-gull
-  filename: american-herring-gull.webp
-  family: Laridae
-  sibley_category: Gulls, Terns, Jaegers, and Skimmers
-  sibley_category_order: 10
-  taxonomic_order: 6582
-  ebird_code: amhgul1
-  date_taken: '2026-08-21T12:44:00'
-  location: Muskegon County, MI
-  notes: ""
-  source_filename: photo-collage.png.png
-  source_id: photo-collage.png.png_20261115T015040_feaef3dd
 - species_common: Blue-winged Teal
   species_scientific: Spatula discors
   banding_code: BWTE
@@ -2945,6 +2915,21 @@
   notes: ""
   source_filename: DSCN3169.jpg
   source_id: DSCN3169.jpg_20261221T105010_b96b37ad
+- species_common: American Herring Gull
+  species_scientific: Larus smithsonianus
+  banding_code: AHGU
+  slug: american-herring-gull
+  filename: american-herring-gull.webp
+  family: Laridae
+  sibley_category: Gulls, Terns, Jaegers, and Skimmers
+  sibley_category_order: 10
+  taxonomic_order: 6582
+  ebird_code: amhgul1
+  date_taken: '2026-12-21T15:28:32'
+  location: Ottawa County, MI
+  notes: ""
+  source_filename: american-herring-gull-collage.jpg
+  source_id: american-herring-gull-collage.jpg_20261221T152832_d77cc9f1
 - species_common: Long-tailed Duck
   species_scientific: Clangula hyemalis
   banding_code: LTDU
@@ -2957,7 +2942,7 @@
   ebird_code: lotduc
   date_taken: '2026-12-21T15:33:52'
   location: Ottawa County, MI
-  notes: "Male & Female/Immature male (Nonbreeding plumage)"
+  notes: "Male & Immature male (Nonbreeding plumage)"
   source_filename: long-tailed-duck-collage.jpg
   source_id: long-tailed-duck-collage.jpg_20261221T153352_17735cf8
 - species_common: Purple Sandpiper
@@ -2975,3 +2960,18 @@
   notes: "(Nonbreeding plumage) Purple hint on the back and folded wing"
   source_filename: DSCN3924.jpg
   source_id: DSCN3924.jpg_20261221T162908_7c636d0a
+- species_common: White-crowned Sparrow
+  species_scientific: Zonotrichia leucophrys
+  banding_code: WCSP
+  slug: white-crowned-sparrow
+  filename: white-crowned-sparrow.webp
+  family: Passerellidae
+  sibley_category: Towhees, Sparrows, and Juncos
+  sibley_category_order: 31
+  taxonomic_order: 33441
+  ebird_code: whcspa
+  date_taken: '2026-12-23T13:41:14'
+  location: Ottawa County, MI
+  notes: "Immature & Adult"
+  source_filename: white-crowned-sparrow-COLLAGE.jpg
+  source_id: white-crowned-sparrow-COLLAGE.jpg_20261223T134114_e0b10fd9
